@@ -1,0 +1,60 @@
+<!-- memory-card 记忆卡片 -->
+<view
+  class="memory-card {{memory.isPrivate ? 'is-private' : ''}}"
+  style="animation-delay: {{animDelay}}s"
+  bind:tap="onTap"
+  wx:if="{{memory}}"
+>
+
+  <!-- 缩略图区域 -->
+  <view class="card-thumb" wx:if="{{thumbnail}}">
+    <image
+      class="thumb-img"
+      src="{{thumbnail}}"
+      mode="aspectFill"
+      data-url="{{thumbnail}}"
+      catch:tap="onPreviewImage"
+    />
+    <!-- 多图标识 -->
+    <view class="img-count" wx:if="{{memory.images.length > 1}}">
+      <text>{{memory.images.length}}图</text>
+    </view>
+  </view>
+
+  <!-- 文字内容区 -->
+  <view class="card-body">
+    <!-- 日期行 -->
+    <view class="card-header">
+      <text class="card-date">📅 {{displayDate}}</text>
+      <text class="card-mood">{{moodEmoji}}</text>
+      <!-- 私密标识 -->
+      <view class="private-badge" wx:if="{{memory.isPrivate}}">
+        <text>🔒 仅自己</text>
+      </view>
+    </view>
+
+    <!-- 标题 -->
+    <text class="card-title text-ellipsis" wx:if="{{memory.title}}">
+      {{memory.title}}
+    </text>
+
+    <!-- 正文摘要（最多3行） -->
+    <text class="card-content">{{memory.content}}</text>
+
+    <!-- 位置 -->
+    <view class="card-footer" wx:if="{{memory.location && memory.location.name}}">
+      <view class="location-tag">
+        <text class="location-icon">📍</text>
+        <text class="location-name text-ellipsis">{{memory.location.name}}</text>
+      </view>
+    </view>
+
+    <!-- 标签 -->
+    <view class="card-tags">
+      <view class="tag-item" style="background: {{tagInfo.color || '#FFB8D0'}}20; color: {{tagInfo.color || '#FF85A2'}}">
+        <text>{{tagInfo.icon}} {{tagInfo.label}}</text>
+      </view>
+    </view>
+  </view>
+
+</view>

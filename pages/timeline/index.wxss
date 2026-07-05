@@ -1,0 +1,145 @@
+/**
+ * timeline 时光轴样式
+ */
+
+.timeline-page {
+  min-height: 100vh;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ===== 标签筛选栏 ===== */
+.tag-filter {
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid var(--border-divider);
+}
+
+.tag-list {
+  display: flex;
+  gap: 12rpx;
+  padding: 16rpx var(--spacing-page);
+  white-space: nowrap;
+}
+
+.tag-chip {
+  flex-shrink: 0;
+  padding: 10rpx 24rpx;
+  background: #F5E6EA;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.tag-chip.active {
+  background: var(--pink-main);
+  color: #FFFFFF;
+}
+
+/* ===== 滚动区 ===== */
+.timeline-scroll {
+  flex: 1;
+  padding: 16rpx var(--spacing-page);
+}
+
+/* ===== 月份标题 ===== */
+.timeline-month-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 24rpx 0 20rpx;
+}
+
+.month-line {
+  flex: 1;
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent, var(--border-divider), transparent);
+}
+
+.month-label {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-shrink: 0;
+}
+
+.month-dot {
+  font-size: 24rpx;
+}
+
+.month-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ===== 时间轴主体 ===== */
+.timeline-body {
+  position: relative;
+  padding-left: 40rpx;
+}
+
+/* 竖线 */
+.timeline-vertical-line {
+  position: absolute;
+  left: 14rpx;
+  top: 8rpx;
+  bottom: 0;
+  width: 2rpx;
+  background: linear-gradient(180deg, #FFB8D0 0%, #FF85A2 30%, #FFB8D0 60%, transparent 100%);
+}
+
+/* ===== 单个记忆节点 ===== */
+.memory-node {
+  position: relative;
+  margin-bottom: 8rpx;
+}
+
+/* 时间轴圆点（桃花节点） */
+.node-dot {
+  position: absolute;
+  left: -40rpx;
+  top: 28rpx;
+  width: 16rpx;
+  height: 16rpx;
+  background: #FF85A2;
+  border-radius: 50%;
+  border: 4rpx solid #FFFFFF;
+  box-shadow: 0 2rpx 6rpx rgba(255, 133, 162, 0.3);
+  z-index: 2;
+}
+
+/* ===== 创建按钮 ===== */
+.create-btn {
+  width: 280rpx;
+  margin-top: 16rpx;
+}
+
+/* 浮动按钮 */
+.fab-btn {
+  position: fixed;
+  bottom: 120rpx;
+  right: 40rpx;
+  width: 96rpx;
+  height: 96rpx;
+  background: linear-gradient(135deg, #FF85A2, #E85D7A);
+  border-radius: 50%;
+  box-shadow: 0 8rpx 24rpx rgba(255, 133, 162, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  transition: all 0.2s;
+}
+
+.fab-btn:active {
+  transform: scale(0.9);
+}
+
+.fab-icon {
+  font-size: 44rpx;
+}

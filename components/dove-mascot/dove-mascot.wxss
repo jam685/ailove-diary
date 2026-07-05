@@ -1,0 +1,347 @@
+/**
+ * dove-mascot 双鸽IP形象样式
+ * 叽里（蓝围巾♂）+ 啾啾（粉蝴蝶结♀）
+ *
+ * 动画状态：
+ *   anim-idle      — 待机弹跳（2s）
+ *   anim-happy     — 开心摇摆
+ *   anim-love      — 爱心浮动+爱心眼
+ *   anim-shy       — 害羞微颤+脸红
+ *   anim-surprised — 惊喜弹起+大眼
+ */
+
+/* ===== 容器 ===== */
+.dove-mascot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+/* ===== 单只鸽子外框 ===== */
+.dove-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+/* ===== 鸽子身体区域 ===== */
+.dove-body {
+  position: relative;
+  width: 120rpx;
+  height: 130rpx;
+}
+
+/* 尺寸变体 */
+.size-small .dove-body {
+  width: 80rpx;
+  height: 88rpx;
+}
+.size-large .dove-body {
+  width: 180rpx;
+  height: 195rpx;
+}
+
+/* ===== 鸽子形状（纯CSS） ===== */
+.dove-shape {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* 身体 — 椭圆 */
+.dove-head {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 55%;
+  background: radial-gradient(ellipse at 40% 35%, #FFFFFF 0%, #F0E6EB 60%, #E8D5DC 100%);
+  border-radius: 50% 50% 45% 45%;
+  z-index: 2;
+}
+
+/* 翅膀 — 水滴形 */
+.dove-wing {
+  position: absolute;
+  top: 25%;
+  right: 8%;
+  width: 35%;
+  height: 50%;
+  background: linear-gradient(135deg, #F5F0F2 0%, #E8DDE3 50%, #DDD0D6 100%);
+  border-radius: 50% 50% 50% 50%;
+  transform: rotate(15deg);
+  z-index: 1;
+}
+
+/* 尾巴 */
+.dove-tail {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 25%;
+  background: linear-gradient(180deg, #F0E6EB 0%, #E0D0D8 100%);
+  border-radius: 0 0 50% 50%;
+  z-index: 1;
+}
+
+/* ===== 叽里·蓝色小围巾 ===== */
+.scarf {
+  position: absolute;
+  z-index: 5;
+}
+.male-scarf {
+  bottom: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 12rpx;
+  background: linear-gradient(90deg, #7EC8E3, #5BA4C9);
+  border-radius: 6rpx;
+}
+
+/* ===== 啾啾·粉色蝴蝶结 ===== */
+.bow {
+  position: absolute;
+  top: 12%;
+  right: 5%;
+  z-index: 5;
+}
+.bow-left,
+.bow-right {
+  position: absolute;
+  width: 18rpx;
+  height: 12rpx;
+  background: #FF85A2;
+  border-radius: 50%;
+}
+.bow-left {
+  left: -14rpx;
+  top: 2rpx;
+  transform: rotate(-20deg);
+}
+.bow-right {
+  left: 2rpx;
+  top: 2rpx;
+  transform: rotate(20deg);
+}
+.bow-center {
+  position: absolute;
+  left: -4rpx;
+  top: 0;
+  width: 8rpx;
+  height: 8rpx;
+  background: #E85D7A;
+  border-radius: 50%;
+}
+
+.size-small .bow-left,
+.size-small .bow-right {
+  width: 12rpx;
+  height: 8rpx;
+}
+.size-small .bow-left { left: -10rpx; }
+.size-small .bow-right { left: 1rpx; }
+.size-small .bow-center {
+  width: 6rpx;
+  height: 6rpx;
+  left: -3rpx;
+}
+
+.size-large .bow-left,
+.size-large .bow-right {
+  width: 26rpx;
+  height: 18rpx;
+}
+.size-large .bow-left { left: -20rpx; }
+.size-large .bow-right { left: 3rpx; }
+.size-large .bow-center {
+  width: 12rpx;
+  height: 12rpx;
+  left: -6rpx;
+}
+
+/* ===== 眼睛 ===== */
+.eyes {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40%;
+  display: flex;
+  justify-content: space-between;
+  z-index: 4;
+}
+
+.eye {
+  width: 8rpx;
+  height: 10rpx;
+  background: #4A3340;
+  border-radius: 50%;
+}
+
+/* 爱心眼 — 默认隐藏，love模式时显示 */
+.eye-heart-icon {
+  position: absolute;
+  top: -2rpx;
+  font-size: 14rpx;
+  color: #FF6B81;
+  display: none;
+  animation: heart-float 1s ease-in-out infinite;
+}
+.left-heart { left: -4rpx; }
+.right-heart { right: -4rpx; }
+
+/* 大眼 — surprised模式 */
+.eye-wide .eye {
+  width: 10rpx;
+  height: 12rpx;
+}
+.eye-wide .eyes {
+  width: 44%;
+}
+
+/* 害羞眯眼 — shy模式 */
+.eye-shy .eye {
+  height: 4rpx;
+  border-radius: 2rpx;
+  transform: translateY(3rpx);
+}
+
+/* love模式：隐藏普通眼，显示爱心 */
+.eye-heart .eye {
+  display: none;
+}
+.eye-heart .eye-heart-icon {
+  display: block;
+}
+
+/* ===== 嘴巴 ===== */
+.beak {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5rpx solid transparent;
+  border-right: 5rpx solid transparent;
+  border-top: 6rpx solid #F0A868;
+  z-index: 4;
+}
+
+/* ===== 腮红 ===== */
+.blush {
+  position: absolute;
+  top: 35%;
+  width: 10rpx;
+  height: 6rpx;
+  background: rgba(255, 133, 162, 0.3);
+  border-radius: 50%;
+  z-index: 3;
+  display: none;
+}
+.left-blush { left: 18%; }
+.right-blush { right: 18%; }
+
+/* shy 模式显示腮红 */
+.eye-shy .blush {
+  display: block;
+}
+
+/* ===== 啾啾的睫毛 ===== */
+.eyelashes {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 45%;
+  z-index: 5;
+  display: flex;
+  justify-content: space-around;
+}
+.lash {
+  width: 2rpx;
+  height: 6rpx;
+  background: #4A3340;
+  border-radius: 1rpx;
+}
+
+/* ===== 名字标签 ===== */
+.dove-label {
+  font-size: 22rpx;
+  font-weight: 500;
+}
+.jili { color: #5BA4C9; }
+.jiujiu { color: #FF85A2; }
+
+/* ===== 中间爱心连接 ===== */
+.love-connector {
+  display: flex;
+  align-items: center;
+}
+.connector-heart {
+  font-size: 36rpx;
+  animation: heart-float 1.5s ease-in-out infinite;
+}
+
+/* ========================================
+   动画
+   ======================================== */
+
+/* 待机弹跳 */
+.anim-idle {
+  animation: dove-bounce 2s ease-in-out infinite;
+}
+
+/* 开心摇摆 — 加旋转 */
+.anim-happy {
+  animation: dove-happy 0.6s ease-in-out infinite;
+}
+
+/* 爱心浮动 */
+.anim-love {
+  animation: heart-float 1.5s ease-in-out infinite;
+}
+
+/* 害羞微颤 */
+.anim-shy {
+  animation: dove-shy 0.3s ease-in-out infinite;
+}
+
+/* 惊喜弹起 */
+.anim-surprised {
+  animation: dove-surprised 0.5s ease-out;
+}
+
+/* 关键帧 */
+@keyframes dove-bounce {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-18rpx); }
+  50% { transform: translateY(0); }
+  70% { transform: translateY(-8rpx); }
+  85% { transform: translateY(0); }
+}
+
+@keyframes dove-happy {
+  0%, 100% { transform: rotate(0) translateY(0); }
+  25% { transform: rotate(-5deg) translateY(-6rpx); }
+  75% { transform: rotate(5deg) translateY(-6rpx); }
+}
+
+@keyframes dove-shy {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3rpx); }
+  75% { transform: translateX(3rpx); }
+}
+
+@keyframes dove-surprised {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-30rpx) scale(1.15); }
+  70% { transform: translateY(-10rpx) scale(1.05); }
+  100% { transform: translateY(0) scale(1); }
+}

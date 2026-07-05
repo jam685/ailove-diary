@@ -1,0 +1,74 @@
+<!-- welcome 欢迎引导页 -->
+<view class="welcome-page">
+
+  <!-- 桃花飘落背景 -->
+  <peach-blossom density="normal" opacity="0.5" />
+
+  <!-- 品牌展示区 -->
+  <view class="brand-section {{animStage >= 0 ? 'show' : ''}}">
+
+    <!-- 双鸽IP -->
+    <view class="mascot-area">
+      <dove-mascot mood="love" size="large" showLabel="{{false}}" />
+    </view>
+
+    <!-- 品牌名 -->
+    <view class="brand-name">
+      <text class="brand-char c1">叽</text>
+      <text class="brand-char c2">里</text>
+      <text class="brand-char c3">啾</text>
+      <text class="brand-char c4">啾</text>
+    </view>
+
+    <!-- Slogan -->
+    <text class="brand-slogan">开启你们的甜蜜之旅</text>
+
+    <!-- 装饰线 -->
+    <view class="decor-line">
+      <text class="decor-dot">🌸</text>
+      <view class="decor-dash"></view>
+      <text class="decor-dot">💗</text>
+      <view class="decor-dash"></view>
+      <text class="decor-dot">🌸</text>
+    </view>
+  </view>
+
+  <!-- 登录操作区 -->
+  <view class="action-section {{animStage >= 1 ? 'show' : ''}}">
+
+    <!-- 隐私协议 -->
+    <view class="privacy-row" bind:tap="onTogglePrivacy">
+      <view class="checkbox {{agreePrivacy ? 'checked' : ''}}">
+        <text wx:if="{{agreePrivacy}}">✓</text>
+      </view>
+      <text class="privacy-text">
+        同意<text class="privacy-link" catch:tap="onViewPrivacy">《隐私协议》</text>和服务条款
+      </text>
+    </view>
+
+    <!-- 微信登录按钮 -->
+    <button
+      class="login-btn {{logging ? 'loading' : ''}} {{agreePrivacy ? '' : 'disabled'}}"
+      bind:tap="onWechatLogin"
+      loading="{{logging}}"
+      disabled="{{!agreePrivacy}}"
+    >
+      <text wx:if="{{!logging}}" class="login-btn-text">
+        <text class="wechat-icon">💬</text> 微信一键登录
+      </text>
+      <text wx:else class="login-btn-text">正在登录...</text>
+    </button>
+
+    <!-- 跳过 -->
+    <view class="skip-row" bind:tap="onSkip">
+      <text class="skip-text">先看看，稍后登录 →</text>
+    </view>
+
+  </view>
+
+  <!-- 底部版权 -->
+  <view class="footer">
+    <text class="footer-text">🕊️ 叽里啾啾 · NFC情侣首饰</text>
+  </view>
+
+</view>

@@ -1,0 +1,154 @@
+/**
+ * days-counter 纪念日计数器样式
+ */
+
+.days-counter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 32rpx;
+  overflow: hidden;
+}
+
+/* ===== 特殊纪念日横幅 ===== */
+.milestone-banner {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+  padding: 8rpx 24rpx;
+  background: linear-gradient(135deg, #FFB8D0, #FF85A2);
+  border-radius: 40rpx;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.milestone-icon {
+  font-size: 28rpx;
+}
+
+.milestone-text {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+/* ===== 主要天数展示 ===== */
+.days-display {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+}
+
+.days-label {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+.days-number-row {
+  display: flex;
+  gap: 6rpx;
+}
+
+/* 数字方块 */
+.digit-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56rpx;
+  height: 76rpx;
+  background: linear-gradient(180deg, #FF85A2 0%, #E85D7A 100%);
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 133, 162, 0.3);
+}
+
+.digit-text {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  font-family: 'DIN Alternate', 'Helvetica Neue', sans-serif;
+}
+
+/* ===== 纪念日倒计时 ===== */
+.countdown-row {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 24rpx;
+  padding: 12rpx 24rpx;
+  background: rgba(255, 133, 162, 0.08);
+  border-radius: 24rpx;
+}
+
+.countdown-icon {
+  font-size: 24rpx;
+}
+
+.countdown-text {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.countdown-num {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--pink-main);
+  margin: 0 4rpx;
+}
+
+/* ===== 装饰桃花 ===== */
+.decorative-petals {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.petal {
+  position: absolute;
+  opacity: 0.3;
+  animation: petal-sway 3s ease-in-out infinite;
+}
+.p1 {
+  top: 10rpx;
+  left: 20rpx;
+  font-size: 30rpx;
+  animation-delay: 0s;
+}
+.p2 {
+  top: 50rpx;
+  right: 30rpx;
+  font-size: 24rpx;
+  animation-delay: 1s;
+}
+.p3 {
+  bottom: 30rpx;
+  left: 60rpx;
+  font-size: 20rpx;
+  animation-delay: 2s;
+}
+
+/* ===== 空状态 ===== */
+.days-counter.empty {
+  padding: 60rpx 32rpx;
+  gap: 16rpx;
+}
+
+.empty-icon {
+  font-size: 72rpx;
+  opacity: 0.6;
+}
+
+.empty-text {
+  font-size: var(--font-card-title);
+  color: var(--text-secondary);
+}
+
+.empty-hint {
+  font-size: var(--font-desc);
+  color: var(--text-hint);
+}

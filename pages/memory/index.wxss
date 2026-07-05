@@ -1,0 +1,233 @@
+/**
+ * memory 记忆详情/创建页样式
+ */
+
+.memory-page {
+  min-height: 100vh;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.memory-scroll {
+  flex: 1;
+}
+
+.form-container {
+  padding: 24rpx var(--spacing-page);
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+/* ===== 表单组 ===== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.form-label {
+  font-size: var(--font-body);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.required {
+  color: #FF4D4F;
+}
+
+/* 输入框 */
+.form-input {
+  height: 80rpx;
+  padding: 0 24rpx;
+  background: #FFFFFF;
+  border-radius: var(--radius-btn);
+  font-size: var(--font-body);
+  border: 1rpx solid var(--border-divider);
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 200rpx;
+  padding: 20rpx 24rpx;
+  background: #FFFFFF;
+  border-radius: var(--radius-btn);
+  font-size: var(--font-body);
+  line-height: 1.6;
+  border: 1rpx solid var(--border-divider);
+  box-sizing: border-box;
+}
+
+.char-count {
+  text-align: right;
+  font-size: var(--font-tip);
+  color: var(--text-hint);
+}
+
+/* ===== 图片网格 ===== */
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.image-item {
+  position: relative;
+  width: 156rpx;
+  height: 156rpx;
+  border-radius: var(--radius-tag);
+  overflow: hidden;
+}
+
+.image-preview {
+  width: 100%;
+  height: 100%;
+}
+
+.image-remove {
+  position: absolute;
+  top: 4rpx;
+  right: 4rpx;
+  width: 36rpx;
+  height: 36rpx;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  color: #FFFFFF;
+}
+
+/* 添加按钮 */
+.image-add {
+  width: 156rpx;
+  height: 156rpx;
+  border: 2rpx dashed var(--border-divider);
+  border-radius: var(--radius-tag);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  background: #FFFFFF;
+}
+
+.add-icon {
+  font-size: 44rpx;
+  color: var(--text-hint);
+}
+
+.add-label {
+  font-size: var(--font-tip);
+  color: var(--text-hint);
+}
+
+/* ===== 位置 ===== */
+.location-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx;
+  background: #FFFFFF;
+  border-radius: var(--radius-btn);
+}
+
+.location-text {
+  flex: 1;
+  font-size: var(--font-desc);
+  color: var(--text-secondary);
+}
+
+.location-clear {
+  font-size: 24rpx;
+  color: var(--text-hint);
+  padding: 4rpx;
+}
+
+.location-btn {
+  padding: 20rpx;
+  background: #FFFFFF;
+  border-radius: var(--radius-btn);
+  border: 1rpx dashed var(--border-divider);
+  text-align: center;
+  font-size: var(--font-desc);
+  color: var(--text-hint);
+}
+
+/* ===== 日期选择 ===== */
+.date-picker {
+  padding: 20rpx;
+  background: #FFFFFF;
+  border-radius: var(--radius-btn);
+  font-size: var(--font-desc);
+  color: var(--text-secondary);
+}
+
+/* ===== 选项行（心情/标签） ===== */
+.option-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.option-chip {
+  padding: 14rpx 24rpx;
+  background: #FFFFFF;
+  border: 2rpx solid var(--border-divider);
+  border-radius: var(--radius-btn);
+  font-size: var(--font-desc);
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.option-chip.active {
+  border-color: var(--pink-main);
+  color: var(--pink-main);
+  background: #FFF0F3;
+}
+
+/* ===== 私密开关 ===== */
+.privacy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.privacy-hint {
+  font-size: var(--font-tip);
+  color: var(--text-hint);
+}
+
+/* ===== 底部操作栏 ===== */
+.bottom-bar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx var(--spacing-page);
+  background: #FFFFFF;
+  border-top: 1rpx solid var(--border-divider);
+}
+
+.delete-btn {
+  padding: 20rpx 24rpx;
+  font-size: var(--font-desc);
+  color: #FF4D4F;
+}
+
+.submit-btn {
+  flex: 1;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FF85A2, #E85D7A);
+  color: #FFFFFF;
+  border-radius: var(--radius-btn);
+  font-size: var(--font-body);
+  font-weight: 500;
+  border: none;
+}

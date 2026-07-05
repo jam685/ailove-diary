@@ -1,0 +1,74 @@
+<!-- dove-mascot 双鸽IP形象 -->
+<view class="dove-mascot size-{{size}}">
+
+  <!-- ===== 叽里（男鸽·蓝围巾） ===== -->
+  <view class="dove-wrapper {{animClass}}">
+    <view class="dove-body male {{eyeStyle}}">
+      <!-- 身体 -->
+      <view class="dove-shape">
+        <view class="dove-head"></view>
+        <view class="dove-wing"></view>
+        <view class="dove-tail"></view>
+      </view>
+      <!-- 蓝色小围巾 -->
+      <view class="scarf male-scarf"></view>
+      <!-- 眼睛 -->
+      <view class="eyes">
+        <view class="eye left"></view>
+        <view class="eye right"></view>
+        <!-- 爱心眼（love模式） -->
+        <view class="eye-heart-icon left-heart">♥</view>
+        <view class="eye-heart-icon right-heart">♥</view>
+      </view>
+      <!-- 嘴巴 -->
+      <view class="beak"></view>
+      <!-- 腮红（shy模式） -->
+      <view class="blush left-blush"></view>
+      <view class="blush right-blush"></view>
+    </view>
+    <text wx:if="{{showLabel}}" class="dove-label jili">叽里</text>
+  </view>
+
+  <!-- ===== 中间爱心连接 ===== -->
+  <view class="love-connector {{animClass}}">
+    <text class="connector-heart">💕</text>
+  </view>
+
+  <!-- ===== 啾啾（女鸽·粉蝴蝶结） ===== -->
+  <view class="dove-wrapper {{animClass}}">
+    <view class="dove-body female {{eyeStyle}}">
+      <!-- 身体 -->
+      <view class="dove-shape">
+        <view class="dove-head"></view>
+        <view class="dove-wing"></view>
+        <view class="dove-tail"></view>
+      </view>
+      <!-- 粉色蝴蝶结 -->
+      <view class="bow">
+        <view class="bow-left"></view>
+        <view class="bow-center"></view>
+        <view class="bow-right"></view>
+      </view>
+      <!-- 眼睛 -->
+      <view class="eyes">
+        <view class="eye left"></view>
+        <view class="eye right"></view>
+        <view class="eye-heart-icon left-heart">♥</view>
+        <view class="eye-heart-icon right-heart">♥</view>
+      </view>
+      <!-- 嘴巴 -->
+      <view class="beak"></view>
+      <!-- 腮红 -->
+      <view class="blush left-blush"></view>
+      <view class="blush right-blush"></view>
+      <!-- 睫毛 -->
+      <view class="eyelashes">
+        <view class="lash l1"></view>
+        <view class="lash l2"></view>
+        <view class="lash l3"></view>
+      </view>
+    </view>
+    <text wx:if="{{showLabel}}" class="dove-label jiujiu">啾啾</text>
+  </view>
+
+</view>

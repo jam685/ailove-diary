@@ -1,0 +1,149 @@
+<!-- bind NFC设备绑定页 -->
+<view class="bind-page">
+
+  <!-- ===== NFC扫描区域 ===== -->
+  <view class="nfc-area" wx:if="{{!showManualInput}}">
+
+    <!-- 雷达动画 -->
+    <view class="radar-container {{stage === 'scanning' ? 'active' : ''}}">
+      <view class="radar-circle r1"></view>
+      <view class="radar-circle r2"></view>
+      <view class="radar-circle r3"></view>
+      <view class="radar-center">
+        <text class="radar-icon">
+          {{stage === 'detected' ? '✅' : stage === 'binding' ? '⏳' : stage === 'success' ? '🎉' : '📳'}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 状态文字 -->
+    <view class="nfc-status">
+      <text class="status-main" wx:if="{{stage === 'scanning'}}">
+        请将手机背面贴近你的啾啾首饰
+      </text>
+      <text class="status-main" wx:elif="{{stage === 'detected'}}">
+        检测到首饰！
+      </text>
+      <text class="status-main" wx:elif="{{stage === 'binding'}}">
+        正在绑定...
+      </text>
+      <text class="status-main success" wx:elif="{{stage === 'success'}}">
+        绑定成功！🎉
+      </text>
+      <text class="status-main error" wx:elif="{{stage === 'error'}}">
+        {{errorMsg}}
+      </text>
+
+      <text class="status-sub" wx:if="{{stage === 'scanning'}}">
+        保持贴合1-2秒，让手机读取首饰信息
+      </text>
+      <text class="status-sub" wx:elif="{{stage === 'detected'}}">
+        设备码：{{detectedToken}}
+      </text>
+    </view>
+
+    <!-- 不支持NFC提示 -->
+    <view class="nfc-unsupported" wx:if="{{!nfcSupported}}">
+      <text class="unsupported-text">📱 你的手机暂不支持NFC功能</text>
+      <text class="unsupported-link" bind:tap="onToggleManual">使用设备码绑定 →</text>
+    </view>
+
+  </view>
+
+  <!-- ===== 设备设置区（检测到设备后显示） ===== -->
+  <view class="settings-area" wx:if="{{stage === 'detected' || stage === 'binding'}}">
+
+    <!-- 设备昵称 -->
+    <view class="setting-row">
+      <text class="setting-label">首饰昵称</text>
+      <input
+        class="setting-input"
+        placeholder="给首饰起个可爱的名字~"
+        value="{{deviceName}}"
+        bindinput="onNameInput"
+        maxlength="10"
+      />
+    </view>
+
+    <!-- 设备类型 -->
+    <view class="setting-row">
+      <text class="setting-label">首饰类型</text>
+      <view class="type-options">
+        <view
+          wx:for="{{deviceTypes}}"
+          wx:key="value"
+          class="type-option {{selectedType === item.value ? 'active' : ''}}"
+          data-value="{{item.value}}"
+          bind:tap="onSelectType"
+        >
+          <text>{{item.icon}} {{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 触碰默认动作 -->
+    <view class="setting-row">
+      <text class="setting-label">触碰默认发送</text>
+      <view class="action-options">
+        <view
+          wx:for="{{quickActions}}"
+          wx:key="value"
+          class="action-option {{selectedAction === item.value ? 'active' : ''}}"
+          data-value="{{item.value}}"
+          bind:tap="onSelectAction"
+        >
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 绑定按钮 -->
+    <button
+      class="bind-btn {{stage === 'binding' ? 'loading' : ''}}"
+      bind:tap="onConfirmBind"
+      disabled="{{stage === 'binding'}}"
+    >
+      {{stage === 'binding' ? '绑定中...' : '确认绑定 💗'}}
+    </button>
+
+    <!-- 重新扫描 -->
+    <view class="rescan-link" bind:tap="onRescan" wx:if="{{stage === 'detected'}}">
+      <text>不是这个首饰？重新扫描</text>
+    </view>
+  </view>
+
+  <!-- ===== 手动输入模式（iOS降级） ===== -->
+  <view class="manual-area" wx:if="{{showManualInput}}">
+    <view class="manual-header">
+      <text class="manual-icon">📝</text>
+      <text class="manual-title">输入设备码绑定</text>
+      <text class="manual-desc">设备码印在首饰包装盒或卡片上</text>
+    </view>
+
+    <view class="manual-input-row">
+      <input
+        class="manual-input"
+        placeholder="请输入设备码（如 JJ20260704A001）"
+        value="{{manualToken}}"
+        bindinput="onManualTokenInput"
+        maxlength="14"
+        focus="{{showManualInput}}"
+      />
+    </view>
+
+    <button class="bind-btn" bind:tap="onManualBind">
+      确认绑定
+    </button>
+
+    <!-- 切回NFC模式 -->
+    <view class="rescan-link" wx:if="{{nfcSupported}}" bind:tap="onToggleManual">
+      <text>← 返回NFC扫描模式</text>
+    </view>
+  </view>
+
+  <!-- NFC模式切换入口 -->
+  <view class="mode-switch" wx:if="{{!showManualInput && nfcSupported}}">
+    <text class="switch-text" bind:tap="onToggleManual">设备不支持NFC？输入设备码</text>
+  </view>
+
+</view>

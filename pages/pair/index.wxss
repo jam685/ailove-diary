@@ -1,0 +1,264 @@
+/**
+ * pair 情侣配对页样式
+ */
+
+.pair-page {
+  min-height: 100vh;
+  background: var(--bg-page);
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ===== Tab切换 ===== */
+.pair-tabs {
+  display: flex;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid var(--border-divider);
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28rpx 0;
+  font-size: var(--font-body);
+  color: var(--text-hint);
+  position: relative;
+}
+
+.tab-item.active {
+  color: var(--pink-main);
+  font-weight: 600;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 4rpx;
+  background: var(--pink-main);
+  border-radius: 2rpx;
+}
+
+/* ===== Tab内容 ===== */
+.tab-content {
+  padding: 48rpx var(--spacing-page);
+}
+
+/* ===== 创建邀请 ===== */
+.create-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  padding: 40rpx 24rpx;
+}
+
+.prompt-icon {
+  font-size: 80rpx;
+}
+
+.prompt-title {
+  font-size: var(--font-card-title);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.prompt-desc {
+  font-size: var(--font-desc);
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* 生成按钮 */
+.generate-btn,
+.join-btn {
+  width: 100%;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FF85A2, #E85D7A);
+  color: #FFFFFF;
+  border-radius: var(--radius-btn);
+  font-size: var(--font-body);
+  font-weight: 500;
+  border: none;
+  margin-top: 16rpx;
+}
+
+/* ===== 邀请码展示 ===== */
+.code-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+  padding: 32rpx 0;
+}
+
+.code-label {
+  font-size: var(--font-desc);
+  color: var(--text-hint);
+}
+
+/* 6位码 */
+.code-box {
+  display: flex;
+  gap: 12rpx;
+}
+
+.code-char {
+  width: 72rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border: 2rpx solid var(--pink-light);
+  border-radius: var(--radius-btn);
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--pink-dark);
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2rpx;
+}
+
+.code-expire {
+  font-size: var(--font-desc);
+  color: var(--text-secondary);
+}
+
+.expire-time {
+  font-weight: 600;
+  color: var(--pink-main);
+}
+
+.expire-time.urgent {
+  color: #FF4D4F;
+  animation: twinkle 0.8s ease-in-out infinite;
+}
+
+/* 操作按钮 */
+.code-actions {
+  display: flex;
+  gap: 16rpx;
+  width: 100%;
+}
+
+.action-btn {
+  flex: 1;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-btn);
+  font-size: var(--font-desc);
+  font-weight: 500;
+  border: none;
+}
+
+.copy-btn {
+  background: #FFF0F3;
+  color: var(--pink-main);
+  border: 1rpx solid var(--pink-light);
+}
+
+.share-btn {
+  background: linear-gradient(135deg, #C9B1FF, #A08FE0);
+  color: #FFFFFF;
+}
+
+.code-tip {
+  font-size: var(--font-tip);
+  color: var(--text-hint);
+  text-align: center;
+}
+
+/* 配对示意图 */
+.pair-illustration {
+  margin-top: 48rpx;
+  padding: 32rpx 24rpx;
+  background: #FFFFFF;
+  border-radius: var(--radius-card);
+}
+
+.illust-text {
+  font-size: var(--font-body);
+  color: var(--text-primary);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.feature-item {
+  font-size: var(--font-desc);
+  color: var(--text-secondary);
+  padding-left: 8rpx;
+}
+
+/* ===== 加入配对 ===== */
+.join-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.join-icon {
+  font-size: 80rpx;
+}
+
+.join-title {
+  font-size: var(--font-card-title);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.join-desc {
+  font-size: var(--font-desc);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* 邀请码输入 */
+.code-input-area {
+  width: 100%;
+  margin-top: 24rpx;
+}
+
+.code-input {
+  width: 100%;
+  height: 96rpx;
+  padding: 0 24rpx;
+  background: #FFFFFF;
+  border-radius: var(--radius-btn);
+  font-size: 44rpx;
+  color: var(--text-primary);
+  font-family: 'Courier New', monospace;
+  letter-spacing: 12rpx;
+  text-align: center;
+  border: 2rpx solid var(--border-divider);
+  box-sizing: border-box;
+}
+
+/* ===== 底部提示 ===== */
+.pair-footer {
+  padding: 32rpx;
+  text-align: center;
+}
+
+.pair-footer text {
+  font-size: var(--font-tip);
+  color: var(--text-hint);
+}

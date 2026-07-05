@@ -1,0 +1,139 @@
+/**
+ * couple-card 情侣双人信息卡片样式
+ */
+
+.couple-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx 24rpx;
+  background: #FFFFFF;
+  border-radius: var(--radius-card);
+  box-shadow: 0 4rpx 20rpx var(--shadow-card);
+  gap: 16rpx;
+}
+
+/* ===== 单个人区域 ===== */
+.person-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ===== 头像环 ===== */
+.avatar-ring {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  padding: 4rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pink-ring {
+  background: linear-gradient(135deg, #FF85A2, #FFB8D0);
+  box-shadow: 0 4rpx 16rpx rgba(255, 133, 162, 0.25);
+}
+
+.empty-ring {
+  background: linear-gradient(135deg, #E8D5DC, #F5E6EA);
+  box-shadow: 0 4rpx 12rpx rgba(200, 180, 190, 0.2);
+}
+
+.avatar {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  border: 3rpx solid #FFFFFF;
+}
+
+/* 头像占位文字 */
+.avatar-placeholder-text {
+  width: 112rpx;
+  height: 112rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  background: linear-gradient(135deg, #FFF0F3, #FFD4D4);
+  border-radius: 50%;
+  border: 3rpx solid #FFFFFF;
+}
+
+.avatar-placeholder {
+  font-size: 48rpx;
+  opacity: 0.5;
+}
+
+/* ===== 名字 ===== */
+.person-name {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+  max-width: 120rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.person-role {
+  font-size: 20rpx;
+}
+
+/* ===== 中间区域 ===== */
+.center-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  flex-shrink: 0;
+}
+
+/* 爱心连接线 */
+.heart-line {
+  display: flex;
+  gap: 2rpx;
+}
+
+.heart-icon {
+  font-size: 22rpx;
+  animation: twinkle 1.5s ease-in-out infinite;
+}
+.h2 { animation-delay: 0.5s; }
+.h3 { animation-delay: 1s; }
+
+/* 天数徽章 */
+.days-badge {
+  display: flex;
+  align-items: baseline;
+  padding: 6rpx 16rpx;
+  background: linear-gradient(135deg, #FFF5F7, #FFD4D4);
+  border-radius: 20rpx;
+}
+
+.days-num {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--pink-main);
+  font-family: 'DIN Alternate', 'Helvetica Neue', sans-serif;
+}
+
+.days-unit {
+  font-size: 22rpx;
+  color: var(--pink-dark);
+  margin-left: 4rpx;
+}
+
+/* 未配对状态 */
+.no-days {
+  padding: 8rpx 16rpx;
+}
+
+.wait-text {
+  font-size: 24rpx;
+  color: var(--text-hint);
+}

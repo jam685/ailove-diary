@@ -1,0 +1,8 @@
+<!-- peach-blossom 桃花飘落组件 -->
+<view class="peach-blossom-container" style="z-index: {{zIndex}}">
+  <canvas
+    type="2d"
+    id="peachCanvas"
+    class="peach-canvas"
+  />
+</view>

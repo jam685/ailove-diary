@@ -1,0 +1,19 @@
+/**
+ * peach-blossom 样式
+ * Canvas 撑满容器，覆盖整个页面背景
+ */
+
+.peach-blossom-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;  /* 不阻挡用户操作 */
+  overflow: hidden;
+}
+
+.peach-canvas {
+  width: 100%;
+  height: 100%;
+}

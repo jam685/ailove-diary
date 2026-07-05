@@ -1,0 +1,82 @@
+<!-- interact 互动中心 -->
+<view class="interact-page">
+
+  <!-- 列表区 -->
+  <scroll-view
+    class="interact-list"
+    scroll-y
+    refresher-enabled
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onPullDownRefresh"
+    bindscrolltolower="onReachBottom"
+    lower-threshold="200"
+  >
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && list.length === 0}}">
+      <text class="empty-icon">💌</text>
+      <text class="empty-text">还没有互动消息</text>
+      <text class="empty-hint">配对后就可以和TA互动啦~</text>
+    </view>
+
+    <!-- 互动消息列表 -->
+    <view
+      wx:for="{{list}}"
+      wx:key="_id"
+      class="interact-item {{item.direction === 'sent' ? 'sent' : 'received'}} {{!item.isRead ? 'unread' : ''}}"
+    >
+      <!-- 发送方头像 -->
+      <view class="item-avatar">
+        <text class="item-avatar-icon">{{typeInfoMap[item.type].icon || '💗'}}</text>
+      </view>
+
+      <!-- 消息内容 -->
+      <view class="item-body">
+        <view class="item-header">
+          <text class="item-direction">
+            {{item.direction === 'sent' ? '我 → TA' : 'TA → 我'}}
+          </text>
+          <text class="item-time">{{item.createdAt}}</text>
+          <view class="unread-dot" wx:if="{{!item.isRead}}"></view>
+        </view>
+        <view class="item-content">
+          <text class="item-type-label">{{typeInfoMap[item.type].label}}</text>
+          <text wx:if="{{item.content}}" class="item-text">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="loading-more" wx:if="{{loadingMore}}">
+      <text>加载中...</text>
+    </view>
+    <view class="loading-more" wx:elif="{{!hasMore && list.length > 0}}">
+      <text>— 没有更多了 —</text>
+    </view>
+
+    <!-- 底部占位 -->
+    <view style="height: 140rpx;"></view>
+
+  </scroll-view>
+
+  <!-- 底部快捷发送栏 -->
+  <view class="quick-bar">
+    <view class="quick-btn heart-btn" data-type="heartbeat" bind:tap="onQuickSend">
+      <text>💗</text>
+      <text class="quick-label">心跳</text>
+    </view>
+    <view class="quick-btn kiss-btn" data-type="kiss" bind:tap="onQuickSend">
+      <text>💋</text>
+      <text class="quick-label">亲亲</text>
+    </view>
+    <view class="quick-btn hug-btn" data-type="hug" bind:tap="onQuickSend">
+      <text>🤗</text>
+      <text class="quick-label">抱抱</text>
+    </view>
+    <view class="quick-btn main-send" bind:tap="onToggleQuickPanel">
+      <text class="main-send-icon">❤️</text>
+      <text class="quick-label">留言</text>
+    </view>
+  </view>
+
+</view>

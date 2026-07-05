@@ -1,0 +1,160 @@
+<!-- memory 记忆详情/创建页 -->
+<view class="memory-page">
+
+  <!-- 内容区 -->
+  <scroll-view class="memory-scroll" scroll-y>
+    <view class="form-container">
+
+      <!-- 标题 -->
+      <view class="form-group">
+        <text class="form-label">标题（选填）</text>
+        <input
+          class="form-input"
+          placeholder="给记忆起个名字..."
+          value="{{form.title}}"
+          bindinput="onTitleInput"
+          maxlength="30"
+        />
+      </view>
+
+      <!-- 正文 -->
+      <view class="form-group">
+        <text class="form-label">内容 <text class="required">*</text></text>
+        <textarea
+          class="form-textarea"
+          placeholder="记录你们的甜蜜瞬间...（最长500字）"
+          value="{{form.content}}"
+          bindinput="onContentInput"
+          maxlength="500"
+          auto-height
+        />
+        <text class="char-count">{{form.content.length}}/500</text>
+      </view>
+
+      <!-- 图片 -->
+      <view class="form-group">
+        <text class="form-label">图片（最多9张）</text>
+        <view class="image-grid">
+          <!-- 已选图片 -->
+          <view
+            wx:for="{{form.images}}"
+            wx:key="index"
+            class="image-item"
+          >
+            <image
+              class="image-preview"
+              src="{{item}}"
+              mode="aspectFill"
+              data-url="{{item}}"
+              bind:tap="onPreviewImage"
+            />
+            <view class="image-remove" data-index="{{index}}" catch:tap="onRemoveImage">
+              <text>✕</text>
+            </view>
+          </view>
+
+          <!-- 添加按钮 -->
+          <view
+            class="image-add"
+            wx:if="{{form.images.length < 9}}"
+            bind:tap="onChooseImage"
+          >
+            <text class="add-icon">+</text>
+            <text class="add-label">添加</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 位置 -->
+      <view class="form-group">
+        <text class="form-label">位置（选填）</text>
+        <view class="location-row" wx:if="{{form.location}}">
+          <text class="location-text">📍 {{form.location.name}}</text>
+          <text class="location-clear" bind:tap="onClearLocation">✕</text>
+        </view>
+        <view class="location-btn" wx:else bind:tap="onChooseLocation">
+          <text>📍 选择位置</text>
+        </view>
+      </view>
+
+      <!-- 日期 -->
+      <view class="form-group">
+        <text class="form-label">记忆日期</text>
+        <picker
+          mode="date"
+          value="{{displayDate}}"
+          end="{{displayDate}}"
+          bindchange="onDateChange"
+        >
+          <view class="date-picker">
+            <text>📅 {{displayDate || '选择日期'}}</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 心情 -->
+      <view class="form-group">
+        <text class="form-label">心情</text>
+        <view class="option-row">
+          <view
+            wx:for="{{moodOptions}}"
+            wx:key="value"
+            class="option-chip {{form.mood === item.value ? 'active' : ''}}"
+            data-value="{{item.value}}"
+            bind:tap="onSelectMood"
+          >
+            <text>{{item.icon}} {{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 标签 -->
+      <view class="form-group">
+        <text class="form-label">分类</text>
+        <view class="option-row">
+          <view
+            wx:for="{{tagOptions}}"
+            wx:key="value"
+            class="option-chip {{form.tag === item.value ? 'active' : ''}}"
+            data-value="{{item.value}}"
+            bind:tap="onSelectTag"
+          >
+            <text>{{item.icon}} {{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 私密开关 -->
+      <view class="form-group">
+        <view class="privacy-row">
+          <text class="form-label">🔒 仅自己可见</text>
+          <switch
+            checked="{{form.isPrivate}}"
+            bindchange="onTogglePrivate"
+            color="#FF85A2"
+          />
+        </view>
+        <text class="privacy-hint">开启后对方在时光轴中看不到这条记忆</text>
+      </view>
+
+    </view>
+  </scroll-view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <!-- 删除按钮（编辑模式） -->
+    <view class="delete-btn" wx:if="{{mode === 'edit'}}" bind:tap="onDelete">
+      <text>🗑️ 删除</text>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button
+      class="submit-btn {{submitting ? 'loading' : ''}}"
+      bind:tap="onSubmit"
+      loading="{{submitting}}"
+    >
+      {{mode === 'edit' ? '保存修改' : '记录甜蜜瞬间 💗'}}
+    </button>
+  </view>
+
+</view>

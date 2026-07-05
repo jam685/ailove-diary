@@ -1,0 +1,9 @@
+{
+  "name": "getUserStatus",
+  "version": "1.0.0",
+  "description": "获取用户完整状态（登录/状态查询）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,270 @@
+/**
+ * bind NFC设备绑定页样式
+ */
+
+.bind-page {
+  min-height: 100vh;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx var(--spacing-page);
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ===== NFC雷达区域 ===== */
+.nfc-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40rpx;
+  width: 100%;
+}
+
+/* 雷达动画容器 */
+.radar-container {
+  position: relative;
+  width: 280rpx;
+  height: 280rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radar-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 3rpx solid var(--pink-light);
+  opacity: 0;
+}
+
+.radar-container.active .r1 {
+  width: 80rpx;
+  height: 80rpx;
+  animation: nfc-radar 1.5s ease-out infinite;
+}
+.radar-container.active .r2 {
+  width: 160rpx;
+  height: 160rpx;
+  animation: nfc-radar 1.5s ease-out 0.5s infinite;
+}
+.radar-container.active .r3 {
+  width: 240rpx;
+  height: 240rpx;
+  animation: nfc-radar 1.5s ease-out 1s infinite;
+}
+
+.radar-center {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFB8D0, #FF85A2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 24rpx rgba(255, 133, 162, 0.3);
+  z-index: 2;
+}
+
+.radar-icon {
+  font-size: 48rpx;
+}
+
+/* 状态文字 */
+.nfc-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.status-main {
+  font-size: var(--font-body);
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: center;
+}
+
+.status-main.success {
+  color: #52C41A;
+}
+
+.status-main.error {
+  color: #FF4D4F;
+}
+
+.status-sub {
+  font-size: var(--font-desc);
+  color: var(--text-hint);
+  text-align: center;
+}
+
+/* NFC不支持提示 */
+.nfc-unsupported {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  padding: 24rpx;
+  background: #FFF5F7;
+  border-radius: var(--radius-card);
+}
+
+.unsupported-text {
+  font-size: var(--font-desc);
+  color: var(--text-secondary);
+}
+
+.unsupported-link {
+  font-size: var(--font-body);
+  color: var(--pink-main);
+  font-weight: 500;
+}
+
+/* ===== 设备设置区 ===== */
+.settings-area {
+  width: 100%;
+  margin-top: 40rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.setting-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.setting-label {
+  font-size: var(--font-body);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.setting-input {
+  height: 80rpx;
+  padding: 0 24rpx;
+  background: #FFFFFF;
+  border-radius: var(--radius-btn);
+  font-size: var(--font-body);
+  color: var(--text-primary);
+  border: 1rpx solid var(--border-divider);
+}
+
+/* 类型/动作选项 */
+.type-options,
+.action-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.type-option,
+.action-option {
+  padding: 14rpx 24rpx;
+  background: #FFFFFF;
+  border: 2rpx solid var(--border-divider);
+  border-radius: var(--radius-btn);
+  font-size: var(--font-desc);
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.type-option.active,
+.action-option.active {
+  border-color: var(--pink-main);
+  color: var(--pink-main);
+  background: #FFF0F3;
+}
+
+/* 绑定按钮 */
+.bind-btn {
+  width: 100%;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FF85A2, #E85D7A);
+  color: #FFFFFF;
+  border-radius: var(--radius-btn);
+  font-size: var(--font-body);
+  font-weight: 500;
+  border: none;
+  box-shadow: 0 4rpx 16rpx rgba(255, 133, 162, 0.2);
+}
+
+.bind-btn.loading {
+  opacity: 0.7;
+}
+
+/* 重新扫描 */
+.rescan-link {
+  text-align: center;
+  padding: 16rpx;
+  font-size: var(--font-desc);
+  color: var(--text-hint);
+}
+
+/* ===== 手动输入区 ===== */
+.manual-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+  padding-top: 80rpx;
+}
+
+.manual-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.manual-icon {
+  font-size: 72rpx;
+}
+
+.manual-title {
+  font-size: var(--font-card-title);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.manual-desc {
+  font-size: var(--font-desc);
+  color: var(--text-hint);
+}
+
+.manual-input-row {
+  width: 100%;
+}
+
+.manual-input {
+  width: 100%;
+  height: 96rpx;
+  padding: 0 24rpx;
+  background: #FFFFFF;
+  border-radius: var(--radius-btn);
+  font-size: 30rpx;
+  color: var(--text-primary);
+  font-family: monospace;
+  letter-spacing: 2rpx;
+  text-align: center;
+  border: 2rpx solid var(--border-divider);
+  box-sizing: border-box;
+}
+
+/* ===== 模式切换 ===== */
+.mode-switch {
+  margin-top: 48rpx;
+  text-align: center;
+}
+
+.switch-text {
+  font-size: var(--font-desc);
+  color: var(--text-hint);
+  text-decoration: underline;
+}

@@ -1,0 +1,166 @@
+<!-- profile 个人中心 -->
+<view class="profile-page">
+
+  <scroll-view class="profile-scroll" scroll-y>
+
+    <!-- ===== 用户信息卡片 ===== -->
+    <view class="user-card">
+      <!-- 头像 — 新版 chooseAvatar 按钮 -->
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image
+          wx:if="{{userInfo.avatarUrl}}"
+          class="avatar-img"
+          src="{{userInfo.avatarUrl}}"
+          mode="aspectFill"
+        />
+        <view wx:else class="avatar-placeholder">
+          <text class="avatar-placeholder-icon">🕊️</text>
+        </view>
+        <view class="avatar-edit-hint">
+          <text>📷</text>
+        </view>
+      </button>
+      <!-- 昵称 — 新版 nickname input -->
+      <view class="nickname-row">
+        <input
+          class="nickname-input"
+          type="nickname"
+          value="{{userInfo.nickName}}"
+          placeholder="请输入昵称"
+          bindblur="onNicknameBlur"
+          bindconfirm="onNicknameConfirm"
+        />
+      </view>
+      <text class="user-id">ID: {{userInfo._openid ? userInfo._openid.slice(-8) : ''}}</text>
+    </view>
+
+    <!-- ===== 情侣信息 ===== -->
+    <view class="section-card" wx:if="{{isPaired}}">
+      <view class="card-title">
+        <text>💑 情侣信息</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">TA的昵称</text>
+        <text class="info-value">{{partnerInfo.nickName || '未知'}}</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">在一起</text>
+        <text class="info-value highlight">{{togetherDays}} 天</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">纪念日</text>
+        <text class="info-value" bind:tap="onShowDateEditor">
+          {{couple.startDate ? couple.startDate : '未设置'}} ✏️
+        </text>
+      </view>
+
+      <view class="danger-row" bind:tap="onBreakUp">
+        <text>💔 解除配对</text>
+      </view>
+    </view>
+
+    <!-- 未配对引导 -->
+    <view class="section-card" wx:else>
+      <view class="card-title">
+        <text>💌 情侣配对</text>
+      </view>
+      <text class="pair-desc">和TA配对后解锁全部功能</text>
+      <button class="pair-btn" bind:tap="onGoPair">去配对</button>
+    </view>
+
+    <!-- ===== 设备管理 ===== -->
+    <view class="section-card">
+      <view class="card-title">
+        <text>📱 我的首饰</text>
+        <text class="card-action" bind:tap="onGoBind">+ 绑定</text>
+      </view>
+
+      <!-- 设备列表 -->
+      <view wx:if="{{devices.length > 0}}">
+        <view
+          wx:for="{{devices}}"
+          wx:key="_id"
+          class="device-row"
+        >
+          <text class="device-icon">⌚</text>
+          <view class="device-info">
+            <text class="device-name">{{item.deviceName || '啾啾首饰'}}</text>
+            <text class="device-token">{{item.deviceToken}}</text>
+          </view>
+          <text class="device-arrow">→</text>
+        </view>
+      </view>
+
+      <!-- 无设备 -->
+      <view class="no-device" wx:else>
+        <text class="no-device-text">还没有绑定首饰</text>
+        <text class="no-device-link" bind:tap="onGoBind">绑定你的第一件首饰 →</text>
+      </view>
+    </view>
+
+    <!-- ===== 设置 ===== -->
+    <view class="section-card">
+      <view class="card-title">
+        <text>⚙️ 设置</text>
+      </view>
+
+      <view class="setting-row" bind:tap="onRequestSubscribe">
+        <text class="setting-label">🔔 互动消息通知</text>
+        <text class="setting-arrow">→</text>
+      </view>
+
+      <view class="setting-row" bind:tap="onAbout">
+        <text class="setting-label">ℹ️ 关于叽里啾啾</text>
+        <text class="setting-arrow">→</text>
+      </view>
+
+      <view class="setting-row" bind:tap="onLogout">
+        <text class="setting-label logout-text">🚪 退出登录</text>
+      </view>
+    </view>
+
+    <!-- 底部 -->
+    <view class="profile-footer">
+      <text>🕊️ 叽里啾啾 v1.0</text>
+      <text class="footer-sub">记录每一份甜蜜</text>
+    </view>
+
+  </scroll-view>
+
+  <!-- ===== 纪念日编辑弹窗 ===== -->
+  <view class="modal-mask" wx:if="{{showDateEditor}}" bind:tap="onSaveDate">
+    <view class="modal-card" catch:tap="">
+      <text class="modal-title">设置纪念日</text>
+
+      <view class="modal-field">
+        <text class="modal-label">在一起日期</text>
+        <picker mode="date" value="{{editingStartDate}}" bindchange="onEditStartDate">
+          <view class="modal-picker">
+            <text>📅 {{editingStartDate || '选择日期'}}</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="modal-field">
+        <text class="modal-label">每月纪念日（几号）</text>
+        <input
+          class="modal-input"
+          type="number"
+          value="{{editingAnniversaryDay}}"
+          bindinput="onEditAnniversary"
+          placeholder="如28"
+          maxlength="2"
+        />
+      </view>
+
+      <view class="modal-actions">
+        <button class="modal-btn cancel" bind:tap="onSaveDate">取消</button>
+        <button class="modal-btn confirm" bind:tap="onSaveDate">保存</button>
+      </view>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "memory-card": "/components/memory-card/memory-card"
+  },
+  "navigationBarTitleText": "时光轴",
+  "enablePullDownRefresh": false
+}

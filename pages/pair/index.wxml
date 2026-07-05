@@ -1,0 +1,124 @@
+<!-- pair 情侣配对页 -->
+<view class="pair-page">
+
+  <!-- Tab切换 -->
+  <view class="pair-tabs">
+    <view
+      class="tab-item {{activeTab === 'create' ? 'active' : ''}}"
+      data-tab="create"
+      bind:tap="onSwitchTab"
+    >
+      <text>💌 创建邀请</text>
+    </view>
+    <view
+      class="tab-item {{activeTab === 'join' ? 'active' : ''}}"
+      data-tab="join"
+      bind:tap="onSwitchTab"
+    >
+      <text>🔗 加入配对</text>
+    </view>
+  </view>
+
+  <!-- ========== 创建邀请模式 ========== -->
+  <view class="tab-content" wx:if="{{activeTab === 'create'}}">
+
+    <!-- 未生成时 -->
+    <view class="create-prompt" wx:if="{{!generated}}">
+      <text class="prompt-icon">💌</text>
+      <text class="prompt-title">创建专属邀请码</text>
+      <text class="prompt-desc">
+        生成一个6位邀请码发给TA
+        对方输入后即刻完成配对
+      </text>
+      <button
+        class="generate-btn {{generating ? 'loading' : ''}}"
+        bind:tap="onGenerate"
+        loading="{{generating}}"
+      >
+        {{generating ? '生成中...' : '生成邀请码'}}
+      </button>
+    </view>
+
+    <!-- 已生成邀请码 -->
+    <view class="code-display" wx:else>
+      <text class="code-label">你的邀请码</text>
+      <view class="code-box">
+        <text
+          wx:for="{{inviteCode}}"
+          wx:key="index"
+          class="code-char"
+        >{{item}}</text>
+      </view>
+      <text class="code-expire">
+        有效期剩余：<text class="expire-time {{countdown < 60 ? 'urgent' : ''}}">{{countdownText}}</text>
+      </text>
+
+      <!-- 操作按钮 -->
+      <view class="code-actions">
+        <button class="action-btn copy-btn" bind:tap="onCopyCode">
+          📋 复制邀请码
+        </button>
+        <button class="action-btn share-btn" open-type="share">
+          💬 发送给TA
+        </button>
+      </view>
+
+      <!-- 提示 -->
+      <view class="code-tip">
+        <text>⚠️ 邀请码{{countdown < 60 ? '即将' : ''}}过期，请尽快发给TA哦~</text>
+      </view>
+    </view>
+
+    <!-- 配对示意图 -->
+    <view class="pair-illustration">
+      <text class="illust-text">🧑‍🤝‍🧑 配对后你们将共享：</text>
+      <view class="feature-list">
+        <text class="feature-item">💗 实时甜蜜互动</text>
+        <text class="feature-item">📅 纪念日共同记录</text>
+        <text class="feature-item">🕰️ 时光轴双向可见</text>
+        <text class="feature-item">📱 NFC触碰通知TA</text>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- ========== 加入配对模式 ========== -->
+  <view class="tab-content" wx:if="{{activeTab === 'join'}}">
+
+    <view class="join-section">
+      <text class="join-icon">🔗</text>
+      <text class="join-title">输入TA的邀请码</text>
+      <text class="join-desc">收到对方发来的6位邀请码后在这里输入</text>
+
+      <!-- 邀请码输入 -->
+      <view class="code-input-area">
+        <input
+          class="code-input"
+          type="text"
+          value="{{inputCode}}"
+          maxlength="6"
+          placeholder="输入6位邀请码"
+          bindinput="onCodeInput"
+          focus="{{activeTab === 'join'}}"
+        />
+      </view>
+
+      <!-- 提交按钮 -->
+      <button
+        class="join-btn {{joining ? 'loading' : ''}}"
+        bind:tap="onJoin"
+        loading="{{joining}}"
+        disabled="{{inputCode.length !== 6}}"
+      >
+        {{joining ? '配对中...' : '确认配对 💗'}}
+      </button>
+    </view>
+
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="pair-footer">
+    <text>💡 配对需要双方都使用叽里啾啾小程序哦</text>
+  </view>
+
+</view>

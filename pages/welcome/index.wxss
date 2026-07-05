@@ -1,0 +1,190 @@
+/**
+ * welcome 欢迎引导页样式
+ */
+
+.welcome-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #FFF5F7 0%, #FFD4D4 40%, #FFF5F7 100%);
+  padding: 0 48rpx;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ===== 品牌展示区 ===== */
+.brand-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+  opacity: 0;
+  transform: translateY(30rpx);
+  transition: all 0.8s ease-out;
+}
+
+.brand-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mascot-area {
+  margin-bottom: 16rpx;
+}
+
+/* 品牌名字 */
+.brand-name {
+  display: flex;
+  gap: 8rpx;
+}
+
+.brand-char {
+  font-size: 64rpx;
+  font-weight: 800;
+  letter-spacing: 4rpx;
+  background: linear-gradient(135deg, #FF85A2, #E85D7A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: dove-bounce 2s ease-in-out infinite;
+}
+.c1 { animation-delay: 0s; }
+.c2 { animation-delay: 0.15s; }
+.c3 { animation-delay: 0.3s; }
+.c4 { animation-delay: 0.45s; }
+
+.brand-slogan {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  letter-spacing: 4rpx;
+}
+
+/* 装饰线 */
+.decor-line {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 8rpx;
+}
+
+.decor-dot {
+  font-size: 24rpx;
+}
+
+.decor-dash {
+  width: 48rpx;
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent, #FFB8D0, transparent);
+}
+
+/* ===== 登录操作区 ===== */
+.action-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+  margin-top: 80rpx;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(40rpx);
+  transition: all 0.6s ease-out 0.3s;
+}
+
+.action-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 隐私协议行 */
+.privacy-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.checkbox {
+  width: 32rpx;
+  height: 32rpx;
+  border: 2rpx solid var(--pink-main);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  color: #FFFFFF;
+  transition: all 0.2s;
+}
+
+.checkbox.checked {
+  background: var(--pink-main);
+  border-color: var(--pink-main);
+}
+
+.privacy-text {
+  font-size: 24rpx;
+  color: var(--text-hint);
+}
+
+.privacy-link {
+  color: var(--pink-main);
+}
+
+/* 登录按钮 */
+.login-btn {
+  width: 100%;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FF85A2 0%, #E85D7A 100%);
+  border-radius: 48rpx;
+  border: none;
+  box-shadow: 0 8rpx 24rpx rgba(255, 133, 162, 0.35);
+  transition: all 0.2s;
+}
+
+.login-btn:active {
+  transform: scale(0.97);
+}
+
+.login-btn.disabled {
+  opacity: 0.5;
+}
+
+.login-btn.loading {
+  opacity: 0.8;
+}
+
+.login-btn-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 2rpx;
+}
+
+.wechat-icon {
+  font-size: 36rpx;
+}
+
+/* 跳过 */
+.skip-row {
+  padding: 16rpx;
+}
+
+.skip-text {
+  font-size: 26rpx;
+  color: var(--text-hint);
+}
+
+/* ===== 底部 ===== */
+.footer {
+  position: absolute;
+  bottom: 60rpx;
+}
+
+.footer-text {
+  font-size: 22rpx;
+  color: var(--text-hint);
+}

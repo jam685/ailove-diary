@@ -1,0 +1,9 @@
+{
+  "name": "sendSubscribeMsg",
+  "version": "1.0.0",
+  "description": "推送订阅消息（互动通知/纪念日提醒等）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

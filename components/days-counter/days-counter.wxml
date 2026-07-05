@@ -1,0 +1,50 @@
+<!-- days-counter 纪念日天数计数器 -->
+<view class="days-counter" wx:if="{{!loading}}">
+
+  <!-- 特殊纪念日横幅 -->
+  <view class="milestone-banner" wx:if="{{milestone}}">
+    <text class="milestone-icon">🎉</text>
+    <text class="milestone-text">{{milestone.label}}</text>
+    <text class="milestone-icon">🎉</text>
+  </view>
+
+  <!-- 主要天数展示 -->
+  <view class="days-display">
+    <text class="days-label">在一起的第</text>
+    <view class="days-number-row">
+      <view
+        class="digit-box"
+        wx:for="{{dayDigits}}"
+        wx:key="index"
+      >
+        <text class="digit-text">{{item}}</text>
+      </view>
+    </view>
+    <text class="days-label">天</text>
+  </view>
+
+  <!-- 纪念日倒计时 -->
+  <view class="countdown-row" wx:if="{{countdown}}">
+    <text class="countdown-icon">📅</text>
+    <text class="countdown-text">
+      距离{{countdown.date.getMonth() + 1}}月{{countdown.date.getDate()}}日每月纪念日还有
+      <text class="countdown-num">{{countdown.daysLeft}}</text>
+      天
+    </text>
+  </view>
+
+  <!-- 装饰桃花 -->
+  <view class="decorative-petals">
+    <text class="petal p1">🌸</text>
+    <text class="petal p2">💮</text>
+    <text class="petal p3">🌸</text>
+  </view>
+
+</view>
+
+<!-- 未设置在一起日期时 -->
+<view class="days-counter empty" wx:elif="{{!loading && days === 0}}">
+  <text class="empty-icon">💑</text>
+  <text class="empty-text">设置在一起日期</text>
+  <text class="empty-hint">记录你们的甜蜜起点</text>
+</view>

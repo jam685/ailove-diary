@@ -1,0 +1,41 @@
+<!-- quick-actions 快捷互动按钮组 -->
+<view class="quick-actions">
+
+  <!-- 按钮网格 -->
+  <view class="actions-grid">
+    <view
+      wx:for="{{buttons}}"
+      wx:key="type"
+      class="action-btn {{sendingType === item.type ? 'sending' : ''}}"
+      style="--btn-color: {{item.color}}; --btn-bg: {{item.bg}}"
+      data-type="{{item.type}}"
+      bind:tap="{{item.type === 'message' ? 'onMessageTap' : 'onQuickTap'}}"
+    >
+      <text class="action-icon">{{item.icon}}</text>
+      <text class="action-label">{{item.label}}</text>
+
+      <!-- 发送中的加载圆 -->
+      <view class="sending-overlay" wx:if="{{sendingType === item.type}}">
+        <text class="sending-dot">⏳</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 爱心飘散特效 -->
+  <view class="hearts-layer">
+    <text
+      wx:for="{{hearts}}"
+      wx:key="id"
+      class="floating-heart"
+      style="left: {{50 + item.x / 2}}%; animation-delay: {{item.delay}}s; font-size: {{item.size}}rpx;"
+    >{{item.emoji}}</text>
+  </view>
+
+  <!-- 未配对提示 -->
+  <view class="pair-guide" wx:if="{{!isPaired}}">
+    <text class="pair-guide-icon">💌</text>
+    <text class="pair-guide-text">配对后就可以给TA发送甜蜜互动啦~</text>
+    <button class="pair-guide-btn" bind:tap="onPairTap">去配对</button>
+  </view>
+
+</view>

@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "peach-blossom": "/components/peach-blossom/peach-blossom",
+    "days-counter": "/components/days-counter/days-counter",
+    "couple-card": "/components/couple-card/couple-card",
+    "quick-actions": "/components/quick-actions/quick-actions"
+  },
+  "navigationBarTitleText": "叽里啾啾",
+  "enablePullDownRefresh": false
+}

@@ -1,0 +1,9 @@
+{
+  "name": "sendInteraction",
+  "version": "1.0.0",
+  "description": "发送互动（心跳/亲亲/抱抱/留言）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

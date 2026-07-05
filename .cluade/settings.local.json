@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mysql -u root -p123456 -h 127.0.0.1 --protocol=TCP -e \"SHOW DATABASES;\")",
+      "Bash(taskkill /F /IM mysqld.exe)",
+      "Bash(\"/d/Mysql/mysql-9.6.0-winx64/bin/mysqld\" --skip-grant-tables --port=3307 --console)",
+      "Bash(mysql -u root -P 3307 -h 127.0.0.1 --protocol=TCP -e \"FLUSH PRIVILEGES; ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '123456';\")"
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+<!-- index 首页仪表盘 -->
+<view class="index-page">
+
+  <!-- 桃花飘落背景 -->
+  <peach-blossom density="normal" opacity="0.4" zIndex="0" />
+
+  <!-- 主内容 -->
+  <scroll-view
+    class="main-scroll"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+    refresher-enabled
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onPullDownRefresh"
+  >
+
+    <!-- ===== 1. 纪念日天数 ===== -->
+    <view class="section days-section">
+      <days-counter
+        startDate="{{couple.startDate}}"
+        anniversaryDay="{{couple.anniversary}}"
+        bind:milestone="onMilestone"
+      />
+    </view>
+
+    <!-- ===== 2. 情侣卡片 ===== -->
+    <view class="section card-section">
+      <couple-card
+        userInfo="{{userInfo}}"
+        partnerInfo="{{partnerInfo}}"
+        days="{{0}}"
+        showDays="{{false}}"
+      />
+    </view>
+
+    <!-- ===== 3. 快捷互动按钮组 ===== -->
+    <view class="section actions-section">
+      <view class="section-title">
+        <text class="title-icon">💌</text>
+        <text class="title-text">甜蜜互动</text>
+      </view>
+      <quick-actions
+        isPaired="{{isPaired}}"
+        bind:sent="onInteractionSent"
+        bind:needpair="onGoPair"
+      />
+    </view>
+
+    <!-- ===== 4. 最新互动预览 ===== -->
+    <view class="section latest-section" wx:if="{{latestInteraction}}">
+      <view class="section-header">
+        <text class="section-title-text">最新互动</text>
+        <text class="section-more" bind:tap="onGoInteract">查看全部 →</text>
+      </view>
+      <view class="latest-card" bind:tap="onGoInteract">
+        <text class="latest-type">
+          {{latestInteraction.direction === 'sent' ? '我' : 'TA'}}发送了
+        </text>
+      </view>
+    </view>
+
+    <!-- ===== 5. 功能入口 ===== -->
+    <view class="section entries-section">
+      <view class="entry-grid">
+        <!-- 时光轴 -->
+        <view class="entry-item" bind:tap="onGoTimeline">
+          <text class="entry-icon">🕰️</text>
+          <text class="entry-label">时光轴</text>
+          <text class="entry-desc">记录甜蜜</text>
+        </view>
+        <!-- 互动中心 -->
+        <view class="entry-item" bind:tap="onGoInteract">
+          <text class="entry-icon">💌</text>
+          <text class="entry-label">互动中心</text>
+          <text class="entry-desc">
+            {{unreadCount > 0 ? unreadCount + '条未读' : '查看消息'}}
+          </text>
+          <view class="unread-dot" wx:if="{{unreadCount > 0}}"></view>
+        </view>
+        <!-- 设备管理 -->
+        <view class="entry-item" bind:tap="onGoProfile">
+          <text class="entry-icon">📱</text>
+          <text class="entry-label">我的首饰</text>
+          <text class="entry-desc">设备管理</text>
+        </view>
+        <!-- 写记忆 -->
+        <view class="entry-item" bind:tap="onGoTimeline">
+          <text class="entry-icon">✍️</text>
+          <text class="entry-label">记录瞬间</text>
+          <text class="entry-desc">写一条</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="bottom-spacer"></view>
+
+  </scroll-view>
+
+  <!-- 未配对顶部提示条 -->
+  <view class="pair-tip-bar" wx:if="{{!isPaired && !loading}}">
+    <text class="pair-tip-text">💕 你还没有和TA配对哦</text>
+    <text class="pair-tip-link" bind:tap="onGoPair">去配对</text>
+  </view>
+
+</view>

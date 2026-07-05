@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "peach-blossom": "/components/peach-blossom/peach-blossom",
+    "dove-mascot": "/components/dove-mascot/dove-mascot"
+  },
+  "navigationBarTitleText": "叽里啾啾",
+  "navigationStyle": "custom"
+}

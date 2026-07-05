@@ -1,0 +1,102 @@
+<!-- timeline 时光轴 -->
+<view class="timeline-page">
+
+  <!-- 标签筛选栏 -->
+  <scroll-view class="tag-filter" scroll-x show-scrollbar="{{false}}">
+    <view class="tag-list">
+      <view
+        wx:for="{{tagFilters}}"
+        wx:key="value"
+        class="tag-chip {{activeTag === item.value ? 'active' : ''}}"
+        data-tag="{{item.value}}"
+        bind:tap="onTagFilter"
+      >
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 时光轴内容 -->
+  <scroll-view
+    class="timeline-scroll"
+    scroll-y
+    refresher-enabled
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onPullDownRefresh"
+    bindscrolltolower="onReachBottom"
+    lower-threshold="200"
+  >
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && groups.length === 0}}">
+      <text class="empty-icon">🕰️</text>
+      <text class="empty-text">还没有记录</text>
+      <text class="empty-hint">记录你们的第一次相遇吧~</text>
+      <button class="btn-primary create-btn" bind:tap="onCreateMemory">
+        记录第一个瞬间
+      </button>
+    </view>
+
+    <!-- 按月份分组 -->
+    <view
+      wx:for="{{groups}}"
+      wx:key="month"
+      class="timeline-group"
+    >
+
+      <!-- 月份标题 -->
+      <view class="timeline-month-header">
+        <view class="month-line"></view>
+        <view class="month-label">
+          <text class="month-dot">🌸</text>
+          <text class="month-text">{{item.month}}</text>
+        </view>
+        <view class="month-line"></view>
+      </view>
+
+      <!-- 时间轴竖线 + 记忆卡片 -->
+      <view class="timeline-body">
+        <!-- 竖线 -->
+        <view class="timeline-vertical-line"></view>
+
+        <!-- 记忆列表 -->
+        <view class="memory-list">
+          <view
+            wx:for="{{item.items}}"
+            wx:key="_id"
+            class="memory-node"
+          >
+            <!-- 时间轴节点 -->
+            <view class="node-dot"></view>
+
+            <!-- 记忆卡片 -->
+            <memory-card
+              memory="{{item}}"
+              index="{{index}}"
+              bind:tap="onMemoryTap"
+            />
+          </view>
+        </view>
+      </view>
+
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="loading-more" wx:if="{{loadingMore}}">
+      <text>加载中...</text>
+    </view>
+    <view class="loading-more" wx:elif="{{!hasMore && groups.length > 0}}">
+      <text>— 这就是全部啦 —</text>
+    </view>
+
+    <!-- 底部占位 -->
+    <view style="height: 40rpx;"></view>
+
+  </scroll-view>
+
+  <!-- 创建按钮（浮动） -->
+  <view class="fab-btn" bind:tap="onCreateMemory">
+    <text class="fab-icon">✍️</text>
+  </view>
+
+</view>

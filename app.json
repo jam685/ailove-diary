@@ -1,0 +1,63 @@
+{
+  "pages": [
+    "pages/welcome/index",
+    "pages/index/index",
+    "pages/bind/index",
+    "pages/pair/index",
+    "pages/interact/index",
+    "pages/timeline/index",
+    "pages/memory/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF85A2",
+    "navigationBarTitleText": "叽里啾啾",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF5F7"
+  },
+  "tabBar": {
+    "color": "#C4B0B9",
+    "selectedColor": "#FF85A2",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/interact/index",
+        "text": "互动",
+        "iconPath": "images/tab/heart.png",
+        "selectedIconPath": "images/tab/heart-active.png"
+      },
+      {
+        "pagePath": "pages/timeline/index",
+        "text": "时光",
+        "iconPath": "images/tab/clock.png",
+        "selectedIconPath": "images/tab/clock-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "images/tab/user.png",
+        "selectedIconPath": "images/tab/user-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于记录你们甜蜜时刻的位置信息"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "getTimeline",
+  "version": "1.0.0",
+  "description": "获取时光轴（分页+按月分组）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
