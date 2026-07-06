@@ -1,5 +1,5 @@
 /**
- * 叽里啾啾 · 登录鉴权工具
+ * 艾love日记 · 登录鉴权工具
  *
  * 微信登录流程（2024+ 新版，wx.getUserProfile 已废弃）：
  * 1. 调用 wx.login 获取临时 code
@@ -67,6 +67,22 @@ function isLoggedIn() {
 }
 
 /**
+ * 登录守卫 — 同步检查登录态，未登录则立即跳转欢迎页
+ *
+ * 所有需要登录的页面在 onLoad / onShow 第一行调用：
+ *   if (!requireLogin()) return;
+ *
+ * @returns {boolean} true=已登录可继续, false=已触发跳转页应停止
+ */
+function requireLogin() {
+  if (isLoggedIn()) {
+    return true
+  }
+  wx.redirectTo({ url: '/pages/welcome/index' })
+  return false
+}
+
+/**
  * 获取当前用户完整状态
  * 从云函数获取用户+情侣+未读数
  * @returns {Promise<object>}
@@ -127,6 +143,7 @@ function logout() {
 module.exports = {
   wxLogin,
   isLoggedIn,
+  requireLogin,
   fetchUserStatus,
   logout
 }

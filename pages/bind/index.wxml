@@ -19,7 +19,7 @@
     <!-- 状态文字 -->
     <view class="nfc-status">
       <text class="status-main" wx:if="{{stage === 'scanning'}}">
-        请将手机背面贴近你的啾啾首饰
+        请将手机背面贴近你的艾love首饰
       </text>
       <text class="status-main" wx:elif="{{stage === 'detected'}}">
         检测到首饰！

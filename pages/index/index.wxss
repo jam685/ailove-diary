@@ -150,6 +150,135 @@
   font-size: 26rpx;
   color: var(--pink-main);
   font-weight: 600;
+  min-width: 100rpx;
+  text-align: center;
+}
+
+.pair-tip-link.loading {
+  opacity: 0.6;
+}
+
+/* ===== 配对邀请码弹窗 ===== */
+.pair-modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 48rpx;
+  box-sizing: border-box;
+}
+
+.pair-modal-card {
+  width: 100%;
+  max-width: 560rpx;
+  background: #FFFFFF;
+  border-radius: var(--radius-modal);
+  padding: 48rpx 36rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+  animation: slide-up-fade 0.3s ease-out;
+}
+
+.pair-modal-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pair-modal-desc {
+  font-size: var(--font-desc);
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* 6位邀请码数字框 */
+.pair-code-box {
+  display: flex;
+  gap: 12rpx;
+}
+
+.pair-code-char {
+  width: 68rpx;
+  height: 84rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFF5F7;
+  border: 2rpx solid var(--pink-light);
+  border-radius: var(--radius-btn);
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--pink-dark);
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2rpx;
+}
+
+/* 倒计时 */
+.pair-expire-text {
+  font-size: var(--font-desc);
+  color: var(--text-secondary);
+}
+
+.pair-expire-time {
+  font-weight: 600;
+  color: var(--pink-main);
+}
+
+.pair-expire-time.expired {
+  color: #FF4D4F;
+}
+
+/* 错误提示 */
+.pair-error-text {
+  font-size: var(--font-desc);
+  color: #FF4D4F;
+  text-align: center;
+}
+
+/* 操作按钮 */
+.pair-modal-actions {
+  display: flex;
+  gap: 16rpx;
+  width: 100%;
+}
+
+.pair-modal-btn {
+  flex: 1;
+  height: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-btn);
+  font-size: var(--font-body);
+  font-weight: 500;
+  border: none;
+  line-height: 1;
+}
+
+.pair-modal-btn.copy-btn {
+  background: #FFF0F3;
+  color: var(--pink-main);
+  border: 1rpx solid var(--pink-light);
+}
+
+.pair-modal-btn.share-btn {
+  background: linear-gradient(135deg, #C9B1FF, #A08FE0);
+  color: #FFFFFF;
+}
+
+.pair-modal-close {
+  font-size: var(--font-desc);
+  color: var(--text-hint);
+  padding: 8rpx 16rpx;
 }
 
 /* ===== 底部 ===== */

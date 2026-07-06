@@ -6,6 +6,7 @@
 
 const { INTERACTION_INFO } = require('../../utils/constants')
 const { formatRelativeTime } = require('../../utils/util')
+const { requireLogin } = require('../../utils/auth')
 
 const PAGE_SIZE = 10
 
@@ -33,12 +34,36 @@ Page({
   },
 
   onLoad() {
+    // ---- 登录守卫 ----
+    if (!requireLogin()) return
+    // -------------------
+
     const openid = wx.getStorageSync('openid')
     this.setData({ myOpenid: openid || '' })
   },
 
   onShow() {
-    this._loadList(true)
+    // ---- 登录守卫 ----
+    if (!requireLogin()) return
+    // -------------------
+
+    // 先标记全部已读，再加载列表，确保列表显示最新已读状态
+    this._markAllRead().then(() => this._loadList(true))
+  },
+
+  /**
+   * 标记全部已读 + 清除 TabBar 红点
+   */
+  async _markAllRead() {
+    try {
+      await wx.cloud.callFunction({
+        name: 'getInteractions',
+        data: { action: 'markAllRead' }
+      })
+      wx.removeTabBarBadge({ index: 1 }).catch(() => {})
+    } catch (err) {
+      // 静默失败，不影响主流程
+    }
   },
 
   /**
@@ -86,7 +111,10 @@ Page({
       const result = res.result
 
       if (result.success) {
-        const newList = reset ? result.list : [...this.data.list, ...result.list]
+        let newList = reset ? result.list : [...this.data.list, ...result.list]
+
+        // 兜底：进入页面后所有消息强制标为已读（防止云端写入延迟）
+        newList = newList.map(item => ({ ...item, isRead: true }))
 
         this.setData({
           list: newList,

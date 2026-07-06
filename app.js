@@ -1,5 +1,5 @@
 /**
- * 叽里啾啾 · NFC情侣小程序
+ * 艾love日记 · NFC情侣小程序
  * 入口文件 — 全局生命周期 + 云开发初始化 + 全局状态管理
  */
 
@@ -12,7 +12,7 @@ App({
     // 初始化云开发（需在微信开发者工具中配置环境ID）
     if (wx.cloud) {
       wx.cloud.init({
-        env: 'your-env-id',           // TODO: 替换为你的云开发环境ID
+        env: 'cloud1-d8gukvv34c6197d5c',           // TODO: 替换为你的云开发环境ID
         traceUser: true               // 追踪用户调用
       })
     }

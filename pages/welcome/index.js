@@ -5,7 +5,7 @@
  * 已登录用户自动跳转首页
  */
 
-const { wxLogin } = require('../../utils/auth')
+const { wxLogin, isLoggedIn } = require('../../utils/auth')
 
 Page({
 
@@ -19,12 +19,12 @@ Page({
   },
 
   onLoad() {
-    // 检查登录态 — 已登录则直接跳转
-    const openid = wx.getStorageSync('openid')
-    if (openid) {
+    // ---- 登录守卫：已登录则直接跳到首页 ----
+    if (isLoggedIn()) {
       wx.switchTab({ url: '/pages/index/index' })
       return
     }
+    // ----------------------------------------
 
     // 延迟展示按钮（品牌动画先播放）
     setTimeout(() => {
@@ -87,16 +87,9 @@ Page({
   onViewPrivacy() {
     wx.showModal({
       title: '隐私协议',
-      content: '叽里啾啾重视你的隐私。我们仅收集必要的微信头像和昵称用于功能展示，不会向第三方分享你的个人信息。NFC数据仅存储在本地和云开发环境中。',
+      content: '艾love日记重视你的隐私。我们仅收集必要的微信头像和昵称用于功能展示，不会向第三方分享你的个人信息。NFC数据仅存储在本地和云开发环境中。',
       showCancel: false,
       confirmText: '我知道了'
     })
-  },
-
-  /**
-   * 跳过登录，先看看
-   */
-  onSkip() {
-    wx.switchTab({ url: '/pages/index/index' })
   }
 })

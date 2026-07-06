@@ -6,6 +6,7 @@
  */
 
 const PAGE_SIZE = 10
+const { requireLogin } = require('../../utils/auth')
 
 Page({
 
@@ -36,6 +37,10 @@ Page({
   },
 
   onShow() {
+    // ---- 登录守卫 ----
+    if (!requireLogin()) return
+    // -------------------
+
     this._loadTimeline(true)
   },
 

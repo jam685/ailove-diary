@@ -4,7 +4,7 @@
  * 个人信息 + 情侣设置 + 设备管理 + 订阅管理 + 关于
  */
 
-const { fetchUserStatus, logout } = require('../../utils/auth')
+const { fetchUserStatus, requireLogin, logout } = require('../../utils/auth')
 const { DEVICE_TYPE_INFO } = require('../../utils/constants')
 const { formatDateCN, daysBetween } = require('../../utils/util')
 const { requestInteractionNotify } = require('../../utils/notify')
@@ -36,6 +36,10 @@ Page({
   },
 
   onShow() {
+    // ---- 登录守卫 ----
+    if (!requireLogin()) return
+    // -------------------
+
     this._loadData()
   },
 
@@ -49,6 +53,8 @@ Page({
       const { user, partner, couple } = await fetchUserStatus()
 
       if (!user) {
+        // 登录态失效 — 清除缓存后跳转引导页
+        logout()
         wx.redirectTo({ url: '/pages/welcome/index' })
         return
       }
@@ -63,7 +69,7 @@ Page({
         devices = user.deviceIds.map((token, i) => ({
           _id: `device_${i}`,
           deviceToken: token,
-          deviceName: `啾啾首饰${i + 1}`,
+          deviceName: `艾love首饰${i + 1}`,
           deviceType: 'bracelet',
           quickAction: 'heartbeat'
         }))
@@ -286,8 +292,8 @@ Page({
    */
   onAbout() {
     wx.showModal({
-      title: '关于叽里啾啾',
-      content: '🕊️ 叽里啾啾 v1.0\n\n一款结合NFC情侣首饰的互动小程序。\n\n触碰首饰 → 唤醒小程序 → 快捷互动 → 情感记录\n\n愿每一对情侣都能记录下属于他们的甜蜜时光。',
+      title: '关于艾love日记',
+      content: '🕊️ 艾love日记 v1.0\n\n一款结合NFC情侣首饰的互动小程序。\n\n触碰首饰 → 唤醒小程序 → 快捷互动 → 情感记录\n\n愿每一对情侣都能记录下属于他们的甜蜜时光。',
       showCancel: false,
       confirmText: '知道了'
     })

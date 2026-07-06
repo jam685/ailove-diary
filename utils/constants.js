@@ -1,5 +1,5 @@
 /**
- * 叽里啾啾 · 常量定义
+ * 艾love日记 · 常量定义
  * 互动类型、记忆标签、心情、设备类型、邀请码字符集等
  */
 
@@ -112,9 +112,9 @@ const PAGE_CONFIG = {
 
 /** 订阅消息模板ID（需申请后替换） */
 const SUBSCRIBE_TEMPLATES = {
-  INTERACTION: '',   // TODO: 替换为「互动通知」模板ID
-  ANNIVERSARY: '',   // TODO: 替换为「纪念日提醒」模板ID
-  NFC_TOUCH: ''      // TODO: 替换为「NFC触碰通知」模板ID
+  INTERACTION: 'tG5bqJ33GoyP17yQN08-zquuCSPbuzsgbAxwqqAeTbA',   // TODO: 替换为「互动通知」模板ID
+  ANNIVERSARY: 'm9NfcVTo0DbO1UdBy93r8r84BNRW2c-MnFyY0JbXLN4',   // TODO: 替换为「纪念日提醒」模板ID
+  NFC_TOUCH: 'tG5bqJ33GoyP17yQN08-zquuCSPbuzsgbAxwqqAeTbA'      // TODO: 替换为「NFC触碰通知」模板ID
 }
 
 /** 特殊纪念日检测 — 里程碑天数 */

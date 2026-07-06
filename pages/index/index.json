@@ -5,6 +5,6 @@
     "couple-card": "/components/couple-card/couple-card",
     "quick-actions": "/components/quick-actions/quick-actions"
   },
-  "navigationBarTitleText": "叽里啾啾",
+  "navigationBarTitleText": "艾love日记",
   "enablePullDownRefresh": false
 }

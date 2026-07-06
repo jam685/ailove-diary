@@ -72,6 +72,8 @@ exports.main = async (event, context) => {
     }
 
     // 4. 写入互动记录
+    // 注意：createdAt 附加随机微秒偏移，防止同一毫秒内多条记录撞唯一索引
+    const createdAt = new Date(Date.now() + Math.floor(Math.random() * 1000))
     const interactionData = {
       fromOpenid: openid,
       toOpenid,
@@ -81,7 +83,7 @@ exports.main = async (event, context) => {
       emojiId: type === 'emoji' ? (emojiId || '') : '',
       triggerSource: triggerSource || 'manual',
       readAt: null,
-      createdAt: new Date()
+      createdAt
     }
 
     const insertRes = await db.collection('interactions').add({

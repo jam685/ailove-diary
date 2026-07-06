@@ -8,6 +8,7 @@
 const { checkNFCSupport, startNFCScan, stopNFCScan } = require('../../utils/nfc')
 const { parseDeviceToken } = require('../../utils/util')
 const { DEVICE_TYPES, DEVICE_TYPE_INFO } = require('../../utils/constants')
+const { requireLogin } = require('../../utils/auth')
 
 Page({
 
@@ -43,6 +44,10 @@ Page({
   },
 
   onLoad(options) {
+    // ---- 登录守卫 ----
+    if (!requireLogin()) return
+    // -------------------
+
     // 检查NFC支持
     this._checkNFC()
 
@@ -152,7 +157,7 @@ Page({
         data: {
           deviceToken: detectedToken,
           deviceType: selectedType,
-          deviceName: deviceName || '我的啾啾首饰',
+          deviceName: deviceName || '我的艾love首饰',
           quickAction: selectedAction
         }
       })

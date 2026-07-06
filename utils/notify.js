@@ -1,5 +1,5 @@
 /**
- * 叽里啾啾 · 订阅消息工具
+ * 艾love日记 · 订阅消息工具
  *
  * 订阅消息流程：
  * 1. 调用 wx.requestSubscribeMessage 请求用户授权

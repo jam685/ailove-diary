@@ -101,7 +101,46 @@
   <!-- 未配对顶部提示条 -->
   <view class="pair-tip-bar" wx:if="{{!isPaired && !loading}}">
     <text class="pair-tip-text">💕 你还没有和TA配对哦</text>
-    <text class="pair-tip-link" bind:tap="onGoPair">去配对</text>
+    <text class="pair-tip-link {{generatingCode ? 'loading' : ''}}" bind:tap="onGoPair">
+      {{generatingCode ? '生成中...' : '去配对'}}
+    </text>
+  </view>
+
+  <!-- ===== 配对邀请码弹窗 ===== -->
+  <view class="pair-modal-mask" wx:if="{{showPairModal}}" bind:tap="onClosePairModal">
+    <view class="pair-modal-card" catch:tap="">
+      <text class="pair-modal-title">🎉 邀请码已生成</text>
+      <text class="pair-modal-desc">将邀请码发给TA，对方输入后即可完成配对</text>
+
+      <!-- 6位邀请码 -->
+      <view class="pair-code-box">
+        <text
+          wx:for="{{inviteCode}}"
+          wx:key="index"
+          class="pair-code-char"
+        >{{item}}</text>
+      </view>
+
+      <!-- 有效期倒计时 -->
+      <text class="pair-expire-text">
+        有效期剩余：
+        <text class="pair-expire-time {{countdownText === '已过期' ? 'expired' : ''}}">
+          {{countdownText}}
+        </text>
+      </text>
+
+      <!-- 操作按钮 -->
+      <view class="pair-modal-actions">
+        <button class="pair-modal-btn copy-btn" bind:tap="onCopyInviteCode">
+          📋 复制邀请码
+        </button>
+        <button class="pair-modal-btn share-btn" open-type="share">
+          💬 发送给TA
+        </button>
+      </view>
+
+      <text class="pair-modal-close" bind:tap="onClosePairModal">关闭</text>
+    </view>
   </view>
 
 </view>

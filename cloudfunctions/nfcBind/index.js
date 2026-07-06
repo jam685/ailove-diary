@@ -91,7 +91,7 @@ exports.main = async (event, context) => {
     const createRes = await db.collection('devices').add({
       data: {
         deviceToken,
-        deviceName: deviceName || '我的啾啾首饰',
+        deviceName: deviceName || '我的艾love首饰',
         deviceType: deviceType || 'bracelet',
         boundByOpenid: openid,
         coupleId: user.coupleId || '',
@@ -101,10 +101,14 @@ exports.main = async (event, context) => {
       }
     })
 
-    // 5. 更新 users 表的 deviceIds
+    // 5. 更新 users 表的 deviceIds（手动追加，兼容所有 wx-server-sdk 版本）
+    const currentIds = user.deviceIds || []
+    if (!currentIds.includes(deviceToken)) {
+      currentIds.push(deviceToken)
+    }
     await db.collection('users').doc(user._id).update({
       data: {
-        deviceIds: _.addToSet ? _.addToSet(deviceToken) : [deviceToken],
+        deviceIds: currentIds,
         updatedAt: new Date()
       }
     })
@@ -128,7 +132,7 @@ exports.main = async (event, context) => {
                 toOpenid: partnerOpenid,
                 scene: 'device_bind',
                 data: {
-                  deviceName: deviceName || '啾啾首饰',
+                  deviceName: deviceName || '艾love首饰',
                   deviceType: deviceType || 'bracelet'
                 }
               }

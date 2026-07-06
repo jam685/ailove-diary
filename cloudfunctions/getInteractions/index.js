@@ -79,11 +79,13 @@ exports.main = async (event, context) => {
           .limit(pageSize)
           .get()
 
-        // 为每条记录标注方向
+        // 为每条记录标注方向，并格式化时间为字符串
         const list = listRes.data.map(item => ({
           ...item,
           direction: item.fromOpenid === openid ? 'sent' : 'received',
-          isRead: item.fromOpenid === openid ? true : !!item.readAt
+          isRead: item.fromOpenid === openid ? true : !!item.readAt,
+          createdAt: formatTime(item.createdAt),
+          readAt: item.readAt ? formatTime(item.readAt) : null
         }))
 
         return {
@@ -107,6 +109,32 @@ exports.main = async (event, context) => {
         })
 
         return { success: true }
+      }
+
+      // ========== 标记全部已读 ==========
+      case 'markAllRead': {
+        const userRes = await db.collection('users')
+          .where({ _openid: openid })
+          .get()
+
+        if (userRes.data.length === 0 || !userRes.data[0].coupleId) {
+          return { success: true, updated: 0 }
+        }
+
+        const coupleId = userRes.data[0].coupleId
+
+        // 批量标记：把发给当前用户且未读的全部标为已读
+        const batchRes = await db.collection('interactions')
+          .where({
+            toOpenid: openid,
+            coupleId,
+            readAt: _.eq(null)
+          })
+          .update({
+            data: { readAt: new Date() }
+          })
+
+        return { success: true, updated: batchRes.stats?.updated || 0 }
       }
 
       // ========== 获取未读数 ==========
@@ -138,4 +166,17 @@ exports.main = async (event, context) => {
     console.error('[getInteractions] 异常:', err)
     return { success: false, error: err.message }
   }
+}
+
+/**
+ * 格式化时间为友好字符串 "MM-DD HH:mm"
+ */
+function formatTime(date) {
+  if (!date) return ''
+  const d = new Date(date)
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  const hour = String(d.getHours()).padStart(2, '0')
+  const min = String(d.getMinutes()).padStart(2, '0')
+  return `${month}-${day} ${hour}:${min}`
 }

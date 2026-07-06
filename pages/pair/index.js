@@ -7,6 +7,7 @@
  */
 
 const { isValidInviteCode } = require('../../utils/util')
+const { requireLogin } = require('../../utils/auth')
 
 Page({
 
@@ -41,6 +42,10 @@ Page({
   },
 
   onLoad(options) {
+    // ---- 登录守卫 ----
+    if (!requireLogin()) return
+    // -------------------
+
     // 支持从分享链接进入（携带邀请码）
     if (options.code) {
       this.setData({
@@ -170,7 +175,7 @@ Page({
    */
   onShareAppMessage() {
     return {
-      title: '快来和我配对叽里啾啾吧！',
+      title: '快来和我配对艾love日记吧！',
       path: `/pages/pair/index?code=${this.data.inviteCode}`,
       imageUrl: ''  // 可设置分享图片
     }

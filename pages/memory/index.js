@@ -6,6 +6,7 @@
 
 const { compressImage, uploadImages } = require('../../utils/util')
 const { MEMORY_TAGS, MEMORY_TAG_INFO, MOODS, MOOD_INFO, PAGE_CONFIG } = require('../../utils/constants')
+const { requireLogin } = require('../../utils/auth')
 
 Page({
 
@@ -47,6 +48,10 @@ Page({
   },
 
   onLoad(options) {
+    // ---- 登录守卫 ----
+    if (!requireLogin()) return
+    // -------------------
+
     // 设置默认日期
     const today = new Date()
     const displayDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`

@@ -1,5 +1,5 @@
 {
-  "description": "叽里啾啾 · NFC情侣小程序",
+  "description": "艾love日记 · NFC情侣小程序",
   "packOptions": {
     "ignore": [
       {
@@ -57,7 +57,7 @@
   "compileType": "miniprogram",
   "libVersion": "3.3.4",
   "appid": "wxf1db8fc066923f0d",
-  "projectname": "jili-jiujiu",
+  "projectname": "ailove-diary",
   "cloudfunctionRoot": "cloudfunctions/",
   "cloudfunctionTemplateRoot": "cloudfunctionTemplate/",
   "condition": {

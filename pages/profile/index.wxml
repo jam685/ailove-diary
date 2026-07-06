@@ -87,7 +87,7 @@
         >
           <text class="device-icon">⌚</text>
           <view class="device-info">
-            <text class="device-name">{{item.deviceName || '啾啾首饰'}}</text>
+            <text class="device-name">{{item.deviceName || '艾love首饰'}}</text>
             <text class="device-token">{{item.deviceToken}}</text>
           </view>
           <text class="device-arrow">→</text>
@@ -113,7 +113,7 @@
       </view>
 
       <view class="setting-row" bind:tap="onAbout">
-        <text class="setting-label">ℹ️ 关于叽里啾啾</text>
+        <text class="setting-label">ℹ️ 关于艾love日记</text>
         <text class="setting-arrow">→</text>
       </view>
 
@@ -124,7 +124,7 @@
 
     <!-- 底部 -->
     <view class="profile-footer">
-      <text>🕊️ 叽里啾啾 v1.0</text>
+      <text>🕊️ 艾love日记 v1.0</text>
       <text class="footer-sub">记录每一份甜蜜</text>
     </view>
 

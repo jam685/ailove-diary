@@ -115,7 +115,7 @@ exports.main = async (event, context) => {
 
       case 'nfc_touch':
         templateData = {
-          thing1: { value: data.deviceName || '啾啾首饰' },
+          thing1: { value: data.deviceName || '艾love首饰' },
           time2: { value: timeStr },
           thing3: { value: data.fromNickName || 'TA' }
         }

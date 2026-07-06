@@ -1,5 +1,5 @@
 /**
- * 叽里啾啾 · NFC 工具封装
+ * 艾love日记 · NFC 工具封装
  *
  * 能力说明：
  * - Android：完整支持 NFC 读取（wx.getNFCAdapter）
@@ -109,7 +109,7 @@ async function startNFCScan({ onSuccess, onError, onStatusChange } = {}) {
       }
 
       if (!deviceToken) {
-        onError && onError(new Error('未能识别该首饰，请确保使用叽里啾啾专属首饰'))
+        onError && onError(new Error('未能识别该首饰，请确保使用艾love日记专属首饰'))
         return
       }
 

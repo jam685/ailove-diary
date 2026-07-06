@@ -10,7 +10,7 @@
  * - NFC 唤醒处理
  */
 
-const { fetchUserStatus } = require('../../utils/auth')
+const { fetchUserStatus, requireLogin, logout } = require('../../utils/auth')
 
 const app = getApp()
 
@@ -32,14 +32,37 @@ Page({
     /** 加载状态 */
     loading: true,
     /** 页面刷新中 */
-    refreshing: false
+    refreshing: false,
+    /** 配对邀请码弹窗 */
+    showPairModal: false,
+    /** 生成的邀请码 */
+    inviteCode: '',
+    /** 邀请码过期时间戳 */
+    inviteExpireAt: 0,
+    /** 倒计时文本 mm:ss */
+    countdownText: '10:00',
+    /** 正在生成邀请码 */
+    generatingCode: false,
+    /** 生成错误信息 */
+    inviteError: ''
   },
 
+  /** 配对倒计时定时器 */
+  _pairTimer: null,
+
   onLoad() {
+    // ---- 登录守卫 ----
+    if (!requireLogin()) return
+    // -------------------
+
     this._loadStatus()
   },
 
   onShow() {
+    // ---- 登录守卫 ----
+    if (!requireLogin()) return
+    // -------------------
+
     // 每次显示刷新状态
     this._loadStatus()
 
@@ -79,7 +102,8 @@ Page({
       const { user, partner, couple, unreadCount } = await fetchUserStatus()
 
       if (!user) {
-        // 未登录 — 跳转引导页
+        // 登录态失效 — 清除缓存后跳转引导页
+        logout()
         wx.redirectTo({ url: '/pages/welcome/index' })
         return
       }
@@ -147,15 +171,15 @@ Page({
     }
 
     if (!coupleId) {
-      // 已绑定但未配对 — 提示配对
+      // 已绑定但未配对 — 一键生成邀请码
       wx.showModal({
         title: '提示',
-        content: '你还没有和TA配对哦，去配对后就可以给对方发送甜蜜互动啦~',
-        confirmText: '去配对',
+        content: '你还没有和TA配对哦，点击确定生成邀请码~',
+        confirmText: '生成邀请码',
         cancelText: '稍后',
         success: (res) => {
           if (res.confirm) {
-            wx.navigateTo({ url: '/pages/pair/index' })
+            this.onGoPair()
           }
         }
       })
@@ -230,10 +254,115 @@ Page({
   },
 
   /**
-   * 跳转配对页
+   * 一键生成邀请码 — 点击"去配对"直接调云函数，弹窗展示邀请码
    */
-  onGoPair() {
-    wx.navigateTo({ url: '/pages/pair/index' })
+  async onGoPair() {
+    if (this.data.generatingCode) return
+    this.setData({ generatingCode: true, inviteError: '' })
+
+    try {
+      const res = await wx.cloud.callFunction({
+        name: 'pairCouple',
+        data: { action: 'generate' }
+      })
+
+      const result = res.result
+      if (result.success) {
+        this.setData({
+          showPairModal: true,
+          inviteCode: result.inviteCode,
+          inviteExpireAt: result.expireAt,
+          countdownText: this._formatCountdown(result.expireMinutes * 60),
+          generatingCode: false
+        })
+        this._startPairCountdown()
+      } else {
+        this.setData({
+          inviteError: result.error || '生成失败，请重试',
+          generatingCode: false
+        })
+        wx.showToast({ title: result.error || '生成失败', icon: 'none' })
+      }
+    } catch (err) {
+      console.error('[index] 生成邀请码失败:', err)
+      this.setData({
+        inviteError: '网络异常，请重试',
+        generatingCode: false
+      })
+      wx.showToast({ title: '网络异常，请重试', icon: 'none' })
+    }
+  },
+
+  /**
+   * 启动配对倒计时（每1秒更新）
+   */
+  _startPairCountdown() {
+    this._clearPairTimer()
+    this._pairTimer = setInterval(() => {
+      const remaining = Math.floor((this.data.inviteExpireAt - Date.now()) / 1000)
+      if (remaining <= 0) {
+        this._clearPairTimer()
+        this.setData({ countdownText: '已过期' })
+        return
+      }
+      this.setData({ countdownText: this._formatCountdown(remaining) })
+    }, 1000)
+  },
+
+  /**
+   * 清除配对倒计时
+   */
+  _clearPairTimer() {
+    if (this._pairTimer) {
+      clearInterval(this._pairTimer)
+      this._pairTimer = null
+    }
+  },
+
+  /**
+   * 格式化倒计时 mm:ss
+   */
+  _formatCountdown(seconds) {
+    const m = Math.floor(seconds / 60)
+    const s = seconds % 60
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+  },
+
+  /**
+   * 复制邀请码
+   */
+  onCopyInviteCode() {
+    if (!this.data.inviteCode) return
+    wx.setClipboardData({
+      data: this.data.inviteCode,
+      success: () => {
+        wx.showToast({ title: '邀请码已复制', icon: 'success' })
+      }
+    })
+  },
+
+  /**
+   * 关闭配对弹窗
+   */
+  onClosePairModal() {
+    this._clearPairTimer()
+    this.setData({ showPairModal: false })
+  },
+
+  /**
+   * 分享 — 携带邀请码
+   */
+  onShareAppMessage() {
+    if (this.data.inviteCode) {
+      return {
+        title: '快来和我配对艾love日记吧！',
+        path: `/pages/pair/index?code=${this.data.inviteCode}`
+      }
+    }
+    return {
+      title: '艾love日记 · 记录每一份甜蜜',
+      path: '/pages/index/index'
+    }
   },
 
   /**
